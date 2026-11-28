@@ -65,8 +65,8 @@ export function PlusPage() {
     : (
       <Stack gap={2} align="center">
         {active
-          ? <BillingPortalButton variant="secondary" returnPath="/#/plus">Hantera abonnemang</BillingPortalButton>
-          : <CheckoutButton returnPath="/#/plus">Betala {PLAN.price} {PLAN.unit}</CheckoutButton>}
+          ? <BillingPortalButton variant="secondary" returnPath="/plus">Hantera abonnemang</BillingPortalButton>
+          : <CheckoutButton returnPath="/plus">Betala {PLAN.price} {PLAN.unit}</CheckoutButton>}
       </Stack>
     );
 

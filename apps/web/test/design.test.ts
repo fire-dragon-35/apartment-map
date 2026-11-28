@@ -86,7 +86,7 @@ test('page rules R1 to R13 (DESIGN.md v4)', async () => {
     return route.abort();   // map tiles are irrelevant to the rules, and nothing else may leave the machine
   });
   await page.addInitScript('try{localStorage.clear()}catch(e){}');
-  await page.goto(base + '#/karta');
+  await page.goto(base + 'karta');
   await page.waitForFunction('window.__lgh && window.__lgh.visible && window.__lgh.visible.length>0', undefined, { timeout: 15000 });
   await page.waitForTimeout(500);
 
@@ -216,7 +216,7 @@ test('page rules R1 to R13 (DESIGN.md v4)', async () => {
   await close();
 
   // Datakällor (on Om tjänsten): the scrape's state is on the page, and an incomplete source is not hidden behind a green line
-  await page.goto(base + '#/om'); await page.waitForSelector('#sources'); await wait(300);
+  await page.goto(base + 'om'); await page.waitForSelector('#sources'); await wait(300);
   const states = await js<string>("[...document.querySelectorAll('#sources [data-source][data-state]')].map(e=>e.dataset.source+':'+e.dataset.state).join()");
   check('Datakällor one row per source with its state', states === 'qasa:ok,homeq:ok,bostadsformedlingen:ok,samtrygg:incomplete', states);
   check('Datakällor shows the error, a check for complete sources and that Facebook has no data', await js<boolean>("(t=>t.includes('page 2: 503')&&t.includes('✓')&&t.includes('Facebook-grupper-----'))(document.getElementById('sources').textContent)"));
