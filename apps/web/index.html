@@ -3,17 +3,46 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>EnkelLGH</title>
+    <title>EnkelLGH · Hyresannonser i Stockholm på en karta</title>
+    <meta name="description" content="Hyresannonser från flera sajter samlade på en karta över Stockholm, med restid och pris per kvadratmeter. Kartan är gratis och kräver inget konto." />
+    <link rel="canonical" href="https://enkellgh.se/" />
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://enkellgh.se/" />
+    <meta property="og:site_name" content="EnkelLGH" />
+    <meta property="og:locale" content="sv_SE" />
     <meta property="og:title" content="EnkelLGH · Alla hyresannonser på ett ställe" />
     <meta property="og:description" content="Hyresannonser från flera sajter på en karta, med restid och pris per kvadratmeter." />
     <meta property="og:image" content="https://enkellgh.se/brand/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
     <link rel="preconnect" href="https://server.arcgisonline.com" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://enkellgh.se/#org",
+            "name": "EnkelLGH",
+            "url": "https://enkellgh.se/",
+            "logo": "https://enkellgh.se/brand/icon-512.png",
+            "email": "kontakt@enkellgh.se"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://enkellgh.se/#site",
+            "name": "EnkelLGH",
+            "url": "https://enkellgh.se/",
+            "inLanguage": "sv-SE",
+            "publisher": { "@id": "https://enkellgh.se/#org" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
