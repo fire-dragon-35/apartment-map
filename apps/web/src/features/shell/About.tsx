@@ -32,7 +32,7 @@ function LegalSection({ id, doc }: { id: string; doc: LegalDoc }) {
   );
 }
 
-/** Om tjänsten: everything the footer links to is on this page, one section each (`#/om/fragor`, `#/om/villkor`, …). */
+/** Om tjänsten: everything the footer links to is on this page, one section each (`/om#fragor`, `/om#villkor`, …). */
 export function About() {
   return (
     <ContentPage title="Om tjänsten" lead="EnkelLGH samlar hyresannonser från flera sajter på en karta, med restid och pris per kvadratmeter.">

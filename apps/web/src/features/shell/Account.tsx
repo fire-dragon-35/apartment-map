@@ -15,7 +15,7 @@ export function Account() {
     <ContentPage title="Konto" lead={`Inloggad som ${user.email}`}>
       <Stack gap={3} align="center">
         {active
-          ? <><Text as="p" tone="secondary">Du har Plus.</Text><BillingPortalButton variant="secondary" returnPath="/#/konto">Hantera abonnemang</BillingPortalButton></>
+          ? <><Text as="p" tone="secondary">Du har Plus.</Text><BillingPortalButton variant="secondary" returnPath="/konto">Hantera abonnemang</BillingPortalButton></>
           : <><Text as="p" tone="secondary">Du har gratisversionen.</Text><ButtonLink href={ROUTES.plus}>Skaffa Plus</ButtonLink></>}
         <Button variant="ghost" onClick={() => void signOut()}>Logga ut</Button>
       </Stack>
