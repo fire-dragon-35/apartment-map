@@ -1,8 +1,10 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vite';
+import { build, defineConfig, type Plugin, type ResolvedConfig } from 'vite';
 import { PAGES, SITE, type Page } from './src/app/pages.ts';
+import type { RouteId } from './src/app/useRoute.ts';
 
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -14,22 +16,40 @@ const withHead = (html: string, page: Page) => html
   .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${SITE}${page.path}"`)
   .replace('</title>', page.index ? '</title>' : '</title>\n    <meta name="robots" content="noindex" />');
 
+/** The page Cloudflare answers any unknown path with, status 404. */
+const NOT_FOUND: Page = { path: '/', title: 'Sidan finns inte · EnkelLGH', description: '', index: false };
+
 /**
- * Every page gets the head search engines and link previews read before any JavaScript runs: index.html is the
- * landing page, and `karta.html`, `om.html`, … are written next to it (Cloudflare serves `/om` from `om.html`), plus
- * sitemap.xml with the pages that are meant for search.
+ * Every page gets what search engines, AI tools and link previews read before any JavaScript runs: its own head and
+ * its text, rendered by React at build time (src/prerender.tsx). index.html is the landing page; `karta.html`,
+ * `om.html`, … sit next to it (Cloudflare serves `/om` from `om.html`), `404.html` says `Sidan finns inte`, and
+ * sitemap.xml lists the pages meant for search.
  */
 function pages(): Plugin {
-  let outDir = '';
+  let config: ResolvedConfig;
   return {
     name: 'lk-pages',
-    configResolved: c => { outDir = resolve(c.root, c.build.outDir); },
+    configResolved: c => { config = c; },
     transformIndexHtml: { order: 'post', handler: h => withHead(h, PAGES.hem) },
-    writeBundle() {
-      const html = readFileSync(resolve(outDir, 'index.html'), 'utf8');
-      for (const page of Object.values(PAGES)) {
-        if (page.path !== '/') writeFileSync(resolve(outDir, `${page.path.slice(1)}.html`), withHead(html, page));
+    async writeBundle() {
+      if (config.build.ssr) return; // the render build below
+      const outDir = resolve(config.root, config.build.outDir);
+      // inside the app, so the rendered module finds react and the rest in node_modules
+      const tmp = resolve(config.root, 'node_modules/.cache/lk-prerender');
+      await build({
+        configFile: config.configFile, mode: config.mode, logLevel: 'warn',
+        build: { ssr: resolve(config.root, 'src/prerender.tsx'), outDir: tmp, emptyOutDir: true,
+          rollupOptions: { output: { entryFileNames: 'prerender.mjs' } } },
+      });
+      const { render, rootAttributes } = await import(pathToFileURL(resolve(tmp, 'prerender.mjs')).href) as typeof import('./src/prerender.tsx');
+      const template = readFileSync(resolve(outDir, 'index.html'), 'utf8').replace('<html lang="sv">', `<html lang="sv" ${rootAttributes()}>`);
+      const page = (route: RouteId, head: Page) => withHead(template, head)
+        .replace('<div id="root"></div>', `<div id="root">${render(route, head.path)}</div>`);
+      for (const [id, p] of Object.entries(PAGES) as [keyof typeof PAGES, Page][]) {
+        writeFileSync(resolve(outDir, p.path === '/' ? 'index.html' : `${p.path.slice(1)}.html`), page(id, p));
       }
+      writeFileSync(resolve(outDir, '404.html'), page('okand', NOT_FOUND));
+      rmSync(tmp, { recursive: true, force: true });
       const urls = Object.values(PAGES).filter(p => p.index).map(p => `  <url><loc>${SITE}${p.path}</loc></url>`);
       writeFileSync(resolve(outDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);

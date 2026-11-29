@@ -6,6 +6,7 @@ import { ROUTES } from '../../app/useRoute.ts';
 import { ContentPage } from '../shell/ContentPage.tsx';
 import { PlanCard } from './PlanCard.tsx';
 import { PLAN } from './plan.ts';
+import styles from './PlusPage.module.css';
 import { SignIn } from './SignIn.tsx';
 
 /** Back from Stripe with ?checkout=success: read once, then dropped from the address so a reload does not repeat it. */
@@ -53,15 +54,17 @@ export function PlusPage() {
   const justPaid = useJustPaid();
   const wait = useWaitForActive(justPaid);
 
-  // the one next step, under the plan: sign in, pay, or manage
-  const next = loading ? null
-    : !user ? (
-      <Stack gap={3} align="center">
-        <Heading level={3} as="h2">Logga in för att skaffa Plus</Heading>
-        <Text as="p" tone="secondary" align="center">Med Google eller en länk till din e-post. Är du ny skapas kontot direkt.</Text>
-        <SignIn />
-      </Stack>
-    )
+  const signIn = (
+    <Stack gap={3} align="center">
+      <Heading level={3} as="h2">Logga in för att skaffa Plus</Heading>
+      <Text as="p" tone="secondary" align="center">Med Google eller en länk till din e-post. Är du ny skapas kontot direkt.</Text>
+      <SignIn />
+    </Stack>
+  );
+  // the one next step, under the plan: sign in, pay, or manage. While the session is read, the sign-in holds its
+  // place unseen: most visitors are signed out, so for them nothing moves (also not from the build's HTML)
+  const next = loading ? <div className={styles.pending} aria-hidden inert>{signIn}</div>
+    : !user ? signIn
     : (
       <Stack gap={2} align="center">
         {active
