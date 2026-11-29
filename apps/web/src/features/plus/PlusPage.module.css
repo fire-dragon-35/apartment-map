@@ -1,0 +1,4 @@
+/* the sign-in block while the session is read: takes its place, unseen, so the page does not jump when it appears */
+.pending {
+  visibility: hidden;
+}
