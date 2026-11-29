@@ -1,5 +1,7 @@
 import styles from './Logo.module.css';
 
+/** The one sentence that says what the service is; never reword it in place. */
+export const TAGLINE = 'Alla hyresannonser på ett ställe.';
 export const BRAND = 'EnkelLGH';
 
 /**

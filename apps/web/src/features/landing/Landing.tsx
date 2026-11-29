@@ -1,6 +1,7 @@
 import { Hero } from '@frame/site';
 import { Cities } from './Cities.tsx';
 import { Plus } from './Plus.tsx';
+import { TAGLINE } from '../shell/Logo.tsx';
 
 const POINTS = [
   { title: 'Alla källor', text: 'Annonser från Bostadsförmedlingen, HomeQ, Qasa, Samtrygg, Facebook m.m.' },
@@ -12,7 +13,7 @@ const POINTS = [
 export function Landing() {
   return (
     <>
-      <Hero align="center" size="narrow" title="Alla hyresannonser på ett ställe." points={POINTS} />
+      <Hero align="center" size="narrow" title={TAGLINE} points={POINTS} />
       <Cities />
       <Plus />
     </>

@@ -219,7 +219,7 @@ test('page rules R1 to R13 (DESIGN.md v4)', async () => {
   await page.goto(base + 'om'); await page.waitForSelector('#sources'); await wait(300);
   const states = await js<string>("[...document.querySelectorAll('#sources [data-source][data-state]')].map(e=>e.dataset.source+':'+e.dataset.state).join()");
   check('Datakällor one row per source with its state', states === 'qasa:ok,homeq:ok,bostadsformedlingen:ok,samtrygg:incomplete', states);
-  check('Datakällor shows the error, a check for complete sources and that Facebook has no data', await js<boolean>("(t=>t.includes('page 2: 503')&&t.includes('✓')&&t.includes('Facebook-grupper-----'))(document.getElementById('sources').textContent)"));
+  check('Datakällor hides the error, shows a check for complete sources and that Facebook has no data', await js<boolean>("(t=>!t.includes('page 2: 503')&&t.includes('✓')&&t.includes('Facebook-grupper-----'))(document.getElementById('sources').textContent)"));
 
   await page.close();
   console.log('\n' + (failures.length ? `${failures.length} FAILED: ${failures.join(', ')}` : 'ALL PASS'));

@@ -56,9 +56,23 @@ a.source:hover {
 :global(.leaflet-container) .source {
   color: inherit;
 }
-/* "Sett" (Plus): at the end of line 3, the one other part of it that takes clicks */
+/* "Sålla" (Plus): a toggle chip shaped like the source chip, after the age; it takes clicks too */
 .mark {
-  float: right;
-  pointer-events: auto;
-  font-size: var(--text-xs);
+  font-family: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.markIcon {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: var(--space-1);
+  vertical-align: -0.2em;
+}
+.mark[aria-pressed='true'] {
+  color: var(--selected);
+}
+.mark:disabled {
+  cursor: default;
+  opacity: 0.5;
 }

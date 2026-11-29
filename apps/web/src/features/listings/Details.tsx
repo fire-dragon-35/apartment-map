@@ -73,8 +73,8 @@ export function Meta({ l, today }: { l: Listing; today: string }) {
             </a>
           : <span key="c" data-a="kalla" className={styles.source}>{l.sourceName}</span>,
         alder ? <Atom key="d" name="alder" {...T3}>{alder}</Atom> : null,
+        <MarkBox key="m" l={l} />,
       ]} />
-      <MarkBox l={l} />
     </Text>
   );
 }

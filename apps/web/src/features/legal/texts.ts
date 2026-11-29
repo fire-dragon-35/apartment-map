@@ -1,3 +1,5 @@
+import { PLAN } from '../plus/plan.ts';
+
 /**
  * The legal pages. A draft, not legal advice: the owner fills in the [bracketed] parts and has it checked before
  * launch. One place for the text, so a change never touches components.
@@ -44,14 +46,14 @@ export const TERMS: LegalDoc = {
   intro: `Villkoren gäller när du använder EnkelLGH, som drivs av ${OWNER}.`,
   sections: [
     { title: 'Tjänsten', body: [
-      'EnkelLGH samlar hyresannonser från flera sajter på en karta med restid. Vi är inte hyresvärd eller förmedlare: du ansöker alltid hos källan, och avtalet gäller mellan dig och hyresvärden.',
+      'Vi är inte hyresvärd eller förmedlare: du ansöker alltid hos källan, och avtalet gäller mellan dig och hyresvärden.',
       'Uppgifterna hämtas automatiskt och kan vara fel eller inaktuella. Kontrollera alltid annonsen hos källan. Restider är uppskattningar.',
     ] },
     { title: 'Konto', body: [
       'Du loggar in med din e-post. Ett konto per person. Missbruk kan leda till att kontot stängs.',
     ] },
     { title: 'Plus', body: [
-      'Plus är ett abonnemang som förnyas varje månad till det pris som visas vid köpet, inklusive moms. Det ger egen plats på kartan, sparad sökning, mejl om nya annonser och möjligheten att bocka för annonser du sett.',
+      'Plus är ett abonnemang som förnyas varje månad till det pris som visas vid köpet, inklusive moms. Plus ' + PLAN.summary,
       'Du avslutar när du vill under Konto, "Hantera abonnemang". Plus gäller då perioden ut, och inget mer dras.',
       'Ångerrätt: du har 14 dagar att ångra köpet. Börjar du använda Plus direkt godkänner du att tjänsten startar, och vid ånger betalar du för den tid du hunnit använda.',
     ] },

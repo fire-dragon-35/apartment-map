@@ -21,7 +21,6 @@ function Row({ s, now }: { s: SourceStatus; now: number }) {
       </th>
       <td>
         <span className={state === 'ok' ? styles.check : styles.cross} role="img" aria-label={LABEL[state]}>{state === 'ok' ? '✓' : '✗'}</span> {at}
-        {s.error && <Text size="xs" tone="muted">Fel: {s.error}</Text>}
       </td>
       <td>{fetchedNow(s, now)}</td>
       <td>

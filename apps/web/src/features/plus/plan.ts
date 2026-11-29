@@ -4,6 +4,8 @@ export const PLAN = {
   unit: 'kr/mån',
   note: 'Inklusive moms. Avsluta när du vill under Konto.',
   lead: 'Anpassa kartan efter dina specifika behov:',
+  /** What Plus does in one sentence, after "Plus ...": the same things as `features`; change them together. */
+  summary: 'låter dig byta centrum på kartan till din egen plats, spara filtreringar och få notifikationer, samt sålla bort annonser du redan kollat, sökt eller inte vill ha så du kan fokusera på nytt istället.',
   features: [
     { title: 'Din egen plats', text: 'Flytta kartans centrum till ditt jobb, barnens skola eller en vän du gärna bor nära.' },
     { title: 'Notifikationer', text: 'Spara dina filtreringar och få notiser via mejl.' },
