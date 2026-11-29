@@ -48,6 +48,11 @@ def build(a: argparse.Namespace) -> None:
         )
 
     origins, cells = points(a.origins), points(a.cells)
+    # r5py's OSM store (~/.cache/r5py/*.mapdb) is only scratch for building the network, and a run killed mid build
+    # (laptop off or asleep) leaves it corrupt, which fails every later build: always start from a clean one
+    from r5py.util.config import Config
+    for stale in Config().CACHE_DIR.glob('*.mapdb*'):
+        stale.unlink()
     t0 = time.time()
     network = r5py.TransportNetwork(a.osm, [a.gtfs])
     print(f'network built in {time.time() - t0:.0f} s', file=sys.stderr, flush=True)
