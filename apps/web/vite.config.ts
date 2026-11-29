@@ -41,10 +41,14 @@ function pages(): Plugin {
         build: { ssr: resolve(config.root, 'src/prerender.tsx'), outDir: tmp, emptyOutDir: true,
           rollupOptions: { output: { entryFileNames: 'prerender.mjs' } } },
       });
-      const { render, rootAttributes } = await import(pathToFileURL(resolve(tmp, 'prerender.mjs')).href) as typeof import('./src/prerender.tsx');
-      const template = readFileSync(resolve(outDir, 'index.html'), 'utf8').replace('<html lang="sv">', `<html lang="sv" ${rootAttributes()}>`);
+      const { render, themeCss, THEME_ATTRIBUTES } = await import(pathToFileURL(resolve(tmp, 'prerender.mjs')).href) as typeof import('./src/prerender.tsx');
+      // the theme rule last in the head, so it wins over the stylesheet's defaults until main.tsx sets the same values
+      const template = readFileSync(resolve(outDir, 'index.html'), 'utf8')
+        .replace('<html lang="sv">', `<html lang="sv" ${THEME_ATTRIBUTES}>`)
+        .replace('</head>', `  <style>${themeCss()}</style>\n  </head>`);
+      // data-route: the page this HTML is, so main.tsx knows whether it can take it over
       const page = (route: RouteId, head: Page) => withHead(template, head)
-        .replace('<div id="root"></div>', `<div id="root">${render(route, head.path)}</div>`);
+        .replace('<div id="root"></div>', `<div id="root" data-route="${route}">${render(route, head.path)}</div>`);
       for (const [id, p] of Object.entries(PAGES) as [keyof typeof PAGES, Page][]) {
         writeFileSync(resolve(outDir, p.path === '/' ? 'index.html' : `${p.path.slice(1)}.html`), page(id, p));
       }
