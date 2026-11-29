@@ -22,6 +22,12 @@ function upgradeHashLink() {
   history.replaceState(null, '', `/${page}${query ? `?${query}` : location.search}${id ? `#${id}` : ''}`);
 }
 
+/** The page of this address, after an old `#/` link is rewritten. */
+export function currentRoute(): RouteId {
+  upgradeHashLink();
+  return parse(location.pathname);
+}
+
 /** The head for this page: tab title, description, canonical URL; a page that does not exist is kept out of search. */
 function setHead(route: RouteId) {
   const page = route === 'okand' ? null : PAGES[route];
@@ -60,7 +66,7 @@ function onLinkClick(e: MouseEvent) {
  * each page also has its own HTML file with its head, built by vite.config.ts. A page change starts at the top.
  */
 export function useRoute(): RouteId {
-  const [route, setRoute] = useState(() => { upgradeHashLink(); return parse(location.pathname); });
+  const [route, setRoute] = useState(currentRoute);
   useEffect(() => setHead(route), [route]);
   useEffect(() => {
     scrollToSection();
