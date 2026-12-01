@@ -36,6 +36,13 @@ const FAQ = [
   { question: 'Hur avslutar jag Plus?', answer: 'Under Konto, "Hantera abonnemang". Plus gäller perioden ut och inget mer dras.' },
 ];
 
+/** For the sites and landlords whose listings the map shows: what we take, what we send back, how to opt out. */
+const FOR_SOURCES: ArticleSection = { id: 'kallor', title: 'För annonssajter och hyresvärdar', body: [
+  'EnkelLGH är en söktjänst som hjälper bostadssökande att hitta era annonser. Varje annons på kartan länkar till originalet hos er, och ansökan görs alltid där.',
+  'Vi visar bara faktauppgifter för att jämföra: läge, hyra, storlek, antal rum och datum. Vi kopierar inga bilder eller annonstexter, och en annons som tas bort hos er försvinner från kartan vid nästa hämtning.',
+  `Vill ni att vi slutar visa era annonser, eller vill ni samarbeta? Mejla ${CONTACT}, så tar vi bort dem utan dröjsmål.`,
+] };
+
 /** A legal text in full, as a section of this page: no separate page, nothing hidden behind a link. */
 function Legal({ id, doc }: { id: string; doc: LegalDoc }) {
   return (
@@ -63,6 +70,7 @@ export function About() {
         <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({
           '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }} />
       </Stack>
+      <Article sections={[FOR_SOURCES]} />
       <Article sections={[{ id: 'kontakt', title: 'Kontakt', body: [`Mejla ${CONTACT} om en annons är fel eller ska bort, eller om du har en fråga.`] }]} />
       <Legal id="integritet" doc={PRIVACY} />
       <Legal id="villkor" doc={TERMS} />
