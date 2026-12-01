@@ -1,9 +1,11 @@
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { build, defineConfig, type Plugin, type ResolvedConfig } from 'vite';
-import { PAGES, SITE, type Page } from './src/app/pages.ts';
+import { build, defineConfig, loadEnv, type Plugin, type ResolvedConfig } from 'vite';
+import { AREAS } from '../../packages/shared/src/domain/areas.ts';
+import { areaHead, PAGES, SITE, type Page } from './src/app/pages.ts';
+import { areaStats, STATS_COLUMNS, type AreaData, type StatsRow } from './src/features/areas/stats.ts';
 import type { RouteId } from './src/app/useRoute.ts';
 
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -15,6 +17,31 @@ const withHead = (html: string, page: Page) => html
   .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${SITE}${page.path}"`)
   .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${SITE}${page.path}"`)
   .replace('</title>', page.index ? '</title>' : '</title>\n    <meta name="robots" content="noindex" />');
+
+/**
+ * This morning's listings for the area pages, read with the same public key the browser uses. The worker starts a
+ * new build after each run (Cloudflare deploy hook), so the numbers are a day old at most. Without the key or on an
+ * error the pages are built without numbers.
+ */
+async function fetchAreaData(env: Record<string, string>): Promise<AreaData | null> {
+  const base = env.VITE_SUPABASE_URL, key = env.VITE_SUPABASE_ANON_KEY;
+  if (!base || !key) return null;
+  try {
+    const rows: StatsRow[] = [];
+    for (let offset = 0; ; offset += 1000) {
+      const res = await fetch(`${base}/rest/v1/listings_karlaplan?select=${STATS_COLUMNS}&order=id&limit=1000&offset=${offset}`,
+        { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const page = await res.json() as StatsRow[];
+      rows.push(...page);
+      if (page.length < 1000) break;
+    }
+    return areaStats(rows, new Date().toISOString());
+  } catch (e) {
+    console.warn(`area pages without numbers: ${e instanceof Error ? e.message : String(e)}`);
+    return null;
+  }
+}
 
 /** The page Cloudflare answers any unknown path with, status 404. */
 const NOT_FOUND: Page = { path: '/', title: 'Sidan finns inte · EnkelLGH', description: '', index: false };
@@ -49,15 +76,24 @@ function pages(): Plugin {
       // data-route: the page this HTML is, so main.tsx knows whether it can take it over
       const page = (route: RouteId, head: Page) => withHead(template, head)
         .replace('<div id="root"></div>', `<div id="root" data-route="${route}">${render(route, head.path)}</div>`);
+      // the area pages: rendered with the numbers, which they also carry as JSON for the browser to take over with
+      const data = await fetchAreaData(loadEnv(config.mode, config.envDir ?? config.root, 'VITE_'));
+      (globalThis as { __LK_AREAS__?: AreaData | null }).__LK_AREAS__ = data;
+      const json = `<script id="lk-areas" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+      const areaPages = AREAS.map(a => areaHead(a, data?.areas[a.slug]));
+      mkdirSync(resolve(outDir, 'stockholm'), { recursive: true });
+      for (const p of [PAGES.stockholm, ...areaPages]) writeFileSync(resolve(outDir, `${p.path.slice(1)}.html`), page('stockholm', p).replace('</body>', `${json}\n  </body>`));
       for (const [id, p] of Object.entries(PAGES) as [keyof typeof PAGES, Page][]) {
+        if (id === 'stockholm') continue;
         writeFileSync(resolve(outDir, p.path === '/' ? 'index.html' : `${p.path.slice(1)}.html`), page(id, p));
       }
       writeFileSync(resolve(outDir, '404.html'), page('okand', NOT_FOUND));
       rmSync(tmp, { recursive: true, force: true });
-      const urls = Object.values(PAGES).filter(p => p.index).map(p => `  <url><loc>${SITE}${p.path}</loc></url>`);
+      const indexed = [...Object.values(PAGES), ...areaPages].filter(p => p.index);
+      const urls = indexed.map(p => `  <url><loc>${SITE}${p.path}</loc></url>`);
       writeFileSync(resolve(outDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
-      const lines = Object.values(PAGES).filter(p => p.index && p.path !== '/').map(p => `- [${p.title.split(' · ')[0]}](${SITE}${p.path}): ${p.description}`);
+      const lines = indexed.filter(p => p.path !== '/').map(p => `- [${p.title.split(' · ')[0]}](${SITE}${p.path}): ${p.description}`);
       writeFileSync(resolve(outDir, 'llms.txt'), `# EnkelLGH\n\n> ${PAGES.hem.description}\n\n## Sidor\n\n${lines.join('\n')}\n`);
     },
   };

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { PAGES, SITE, type PageId } from './pages.ts';
+import { areaBySlug, areaHead, PAGES, SITE, type Page, type PageId } from './pages.ts';
+import { areaData } from '../features/areas/stats.ts';
 
 export type RouteId = PageId | 'okand';
 
@@ -30,7 +31,8 @@ export function currentRoute(): RouteId {
 
 /** The head for this page: tab title, description, canonical URL; a page that does not exist is kept out of search. */
 function setHead(route: RouteId) {
-  const page = route === 'okand' ? null : PAGES[route];
+  const area = route === 'stockholm' ? areaBySlug(location.pathname.split('/').filter(Boolean)[1]) : null;
+  const page: Page | null = area ? areaHead(area, areaData()?.areas[area.slug]) : route === 'okand' ? null : PAGES[route];
   document.title = page?.title ?? 'Sidan finns inte · EnkelLGH';
   document.querySelector('meta[name="description"]')?.setAttribute('content', page?.description ?? '');
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE + (page?.path ?? '/'));
@@ -56,6 +58,8 @@ function onLinkClick(e: MouseEvent) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = (e.target as Element | null)?.closest?.('a');
   if (!a || a.target || a.hasAttribute('download') || a.origin !== location.origin || parse(a.pathname) === 'okand') return;
+  // the area pages carry this morning's numbers in their own HTML: load them as pages
+  if (parse(a.pathname) === 'stockholm') return;
   e.preventDefault();
   history.pushState(null, '', a.pathname + a.search + a.hash);
   dispatchEvent(new PopStateEvent('popstate'));

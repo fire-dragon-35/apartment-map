@@ -46,7 +46,7 @@ A web app that shows every rental apartment in Stockholm that matches a user's f
 
 | Component | Runs on | Does | Talks to |
 | --- | --- | --- | --- |
-| **Worker** | laptop (systemd user timer on Linux; launchd / Task Scheduler elsewhere; 06:30 daily + on wake if missed) | fetch every source fully, store raw, parse, validate, upsert, mark removed, record run | listing sites, Apify, Supabase (service key) |
+| **Worker** | laptop (systemd user timer on Linux; launchd / Task Scheduler elsewhere; 06:30 daily + on wake if missed) | fetch every source fully, store raw, parse, validate, upsert, mark removed, record run; then start a site build (`DEPLOY_HOOK_URL`) so the area pages get the new numbers | listing sites, Apify, Supabase (service key), Cloudflare deploy hook |
 | **Database** | Supabase Postgres | all rows, row level security, `pg_cron` for housekeeping | |
 | **Storage** | Supabase Storage | raw responses (gzip), kept 30 days | |
 | **travel-times** | Supabase Edge Function | travel time + route from a pin to many places, cached | SL journey planner (phase 1), OpenTripPlanner (phase 2) |

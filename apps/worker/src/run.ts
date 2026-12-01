@@ -69,4 +69,10 @@ console.table(summary.sources);
 if (summary.matrix) console.log(`travel matrix: ${summary.matrix.full ? 'full rebuild' : 'incremental'}, ${summary.matrix.cells} cells, ${summary.matrix.computed} places computed, ${summary.matrix.seconds} s`);
 console.log(`run ${summary.runId}: ${summary.ok ? 'ok' : 'NOT OK'}, ${summary.linked} duplicate links changed`);
 for (const p of summary.problems) console.error(`problem: ${p}`);
+
+// the site's area pages carry the numbers of the latest listings in their HTML: rebuild it (Cloudflare deploy hook)
+if (process.env.DEPLOY_HOOK_URL) {
+  const res = await fetch(process.env.DEPLOY_HOOK_URL, { method: 'POST' }).catch((e: unknown) => e as Error);
+  console.log(res instanceof Error || !res.ok ? `site rebuild not started: ${res instanceof Error ? res.message : `HTTP ${res.status}`}` : 'site rebuild started');
+}
 process.exitCode = summary.ok ? 0 : 1;
