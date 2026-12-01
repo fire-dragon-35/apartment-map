@@ -13,13 +13,15 @@ const updatedOn = (d: AreaData) => fmt.datum(d.updated.slice(0, 10));
 /** `/stockholm`: every area with its numbers, the way into the area pages. */
 function Overview({ data }: { data: AreaData | null }) {
   const total = data ? Object.values(data.areas).reduce((n, s) => n + s.count, 0) : 0;
+  const ever = data?.since ? Object.values(data.areas).reduce((n, s) => n + (s.history?.count ?? 0), 0) : 0;
   return (
     <ContentPage title="Lediga hyresrätter i Stockholm"
-      lead={data ? `${total.toLocaleString('sv-SE')} lediga hyreslägenheter i ${AREAS.length} områden, uppdaterat ${updatedOn(data)}. Välj ett område för hyror, restid och de senaste annonserna.`
+      lead={data ? `${total.toLocaleString('sv-SE')} lediga hyreslägenheter i ${AREAS.length} områden, uppdaterat ${updatedOn(data)}${ever ? `, och ${ever.toLocaleString('sv-SE')} annonser sedan ${fmt.datum(data.since!)}` : ''}. Välj ett område för hyror, restid och de senaste annonserna.`
         : 'Välj ett område för hyror, restid och de senaste annonserna.'}>
       <Table<Area> caption="Områden" rowKey={a => a.slug} rows={AREAS} columns={[
         { key: 'name', header: 'Område', cell: a => <a href={areaPath(a)}>{a.name}</a> },
         { key: 'count', header: 'Lediga', cell: a => data?.areas[a.slug]?.count ?? '-' },
+        ...(data?.since ? [{ key: 'total', header: `Sedan ${fmt.datum(data.since)}`, cell: (a: Area) => data.areas[a.slug]?.history?.count ?? '-' }] : []),
         { key: 'rent', header: 'Medianhyra', cell: a => kr(data?.areas[a.slug]?.medianRent ?? null) },
         { key: 'min', header: 'Till T-Centralen', cell: a => { const m = data?.areas[a.slug]?.medianMinutes; return m ? fmt.restid(m) : '-'; } },
       ]} />
@@ -39,12 +41,26 @@ function AreaPage({ area, data }: { area: Area; data: AreaData | null }) {
   return (
     <ContentPage title={`Lediga hyresrätter ${area.in}`} lead={lead(area, s, data)}>
       {s && s.count > 0 && (
-        <Stats label={`Siffror för ${area.name}`} items={[
-          { value: String(s.count), label: 'lediga nu' },
-          { value: kr(s.medianRent), label: 'medianhyra' },
-          { value: s.medianKpm ? fmt.kpm(s.medianKpm) : '-', label: 'median per m²' },
-          { value: s.medianMinutes ? fmt.restid(s.medianMinutes) : '-', label: 'till T-Centralen' },
-        ]} />
+        <Stack as="section" gap={3}>
+          <Heading level={2}>Lediga nu</Heading>
+          <Stats label={`${area.name} nu`} items={[
+            { value: String(s.count), label: 'annonser' },
+            { value: kr(s.medianRent), label: 'medianhyra' },
+            { value: s.medianKpm ? fmt.kpm(s.medianKpm) : '-', label: 'median per m²' },
+            { value: s.medianMinutes ? fmt.restid(s.medianMinutes) : '-', label: 'till T-Centralen' },
+          ]} />
+        </Stack>
+      )}
+      {s?.history && data?.since && s.history.count > 0 && (
+        <Stack as="section" gap={3}>
+          <Heading level={2}>Alla annonser sedan {fmt.datum(data.since)}</Heading>
+          <Stats label={`${area.name} sedan ${fmt.datum(data.since)}`} items={[
+            { value: String(s.history.count), label: 'annonser' },
+            { value: kr(s.history.medianRent), label: 'medianhyra' },
+            { value: s.history.medianKpm ? fmt.kpm(s.history.medianKpm) : '-', label: 'median per m²' },
+            { value: s.history.medianDays === null ? '-' : `${s.history.medianDays} d`, label: 'ute innan den togs bort' },
+          ]} />
+        </Stack>
       )}
       {s && s.latest.length > 0 && (
         <Stack as="section" gap={3}>

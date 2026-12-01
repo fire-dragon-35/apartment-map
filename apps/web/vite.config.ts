@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import { build, defineConfig, loadEnv, type Plugin, type ResolvedConfig } from 'vite';
 import { AREAS } from '../../packages/shared/src/domain/areas.ts';
 import { areaHead, PAGES, SITE, type Page } from './src/app/pages.ts';
-import { areaStats, STATS_COLUMNS, type AreaData, type StatsRow } from './src/features/areas/stats.ts';
+import { areaStats, HISTORY_COLUMNS, STATS_COLUMNS, type AreaData, type HistoryRow, type StatsRow } from './src/features/areas/stats.ts';
 import type { RouteId } from './src/app/useRoute.ts';
 
 const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -26,17 +26,25 @@ const withHead = (html: string, page: Page) => html
 async function fetchAreaData(env: Record<string, string>): Promise<AreaData | null> {
   const base = env.VITE_SUPABASE_URL, key = env.VITE_SUPABASE_ANON_KEY;
   if (!base || !key) return null;
-  try {
-    const rows: StatsRow[] = [];
+  const all = async <T,>(view: string, columns: string, order: string): Promise<T[]> => {
+    const rows: T[] = [];
     for (let offset = 0; ; offset += 1000) {
-      const res = await fetch(`${base}/rest/v1/listings_karlaplan?select=${STATS_COLUMNS}&order=id&limit=1000&offset=${offset}`,
+      const res = await fetch(`${base}/rest/v1/${view}?select=${columns}&order=${order}&limit=1000&offset=${offset}`,
         { headers: { apikey: key, Authorization: `Bearer ${key}` } });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const page = await res.json() as StatsRow[];
+      if (!res.ok) throw new Error(`${view}: HTTP ${res.status}`);
+      const page = await res.json() as T[];
       rows.push(...page);
-      if (page.length < 1000) break;
+      if (page.length < 1000) return rows;
     }
-    return areaStats(rows, new Date().toISOString());
+  };
+  try {
+    const rows = await all<StatsRow>('listings_karlaplan', STATS_COLUMNS, 'id');
+    // the history view comes with a migration: until it is pushed, the pages show today's numbers only
+    const past = await all<HistoryRow>('listing_history', HISTORY_COLUMNS, 'first_seen,lat,lon').catch((e: unknown) => {
+      console.warn(`area pages without history: ${e instanceof Error ? e.message : String(e)}`);
+      return null;
+    });
+    return areaStats(rows, new Date().toISOString(), past);
   } catch (e) {
     console.warn(`area pages without numbers: ${e instanceof Error ? e.message : String(e)}`);
     return null;
