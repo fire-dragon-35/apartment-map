@@ -1,6 +1,6 @@
 /** The one plan, as the landing page and the Plus page show it. The price itself is set in Stripe; keep them equal. */
 export const PLAN = {
-  price: '299',
+  price: '99',
   unit: 'kr/mån',
   note: 'Inklusive moms. Avsluta när du vill under Konto.',
   lead: 'Anpassa kartan efter dina specifika behov:',
