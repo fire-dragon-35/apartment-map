@@ -6,7 +6,7 @@ import styles from './Footer.module.css';
 
 /** Every link goes to a page in the navbar, or to a section of one (Om tjänsten holds questions, contact, data and legal). */
 const COLUMNS = [
-  { title: 'Tjänsten', links: [{ label: 'Karta', href: ROUTES.karta }, { label: 'Plus', href: ROUTES.plus }, { label: 'Om tjänsten', href: ROUTES.om }, { label: 'Datakällor', href: section('om', 'data') }] },
+  { title: 'Tjänsten', links: [{ label: 'Karta', href: ROUTES.karta }, { label: 'Plus', href: ROUTES.plus }, { label: 'Hyresrätt snabbt', href: ROUTES['hyresratt-stockholm'] }, { label: 'Om tjänsten', href: ROUTES.om }, { label: 'Datakällor', href: section('om', 'data') }] },
   { title: 'Hjälp', links: [{ label: 'Vanliga frågor', href: section('om', 'fragor') }, { label: 'Kontakt', href: section('om', 'kontakt') }, { label: 'Konto', href: ROUTES.konto }] },
   { title: 'Juridiskt', links: [{ label: 'Integritetspolicy', href: section('om', 'integritet') }, { label: 'Villkor', href: section('om', 'villkor') }] },
 ];

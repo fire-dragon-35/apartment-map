@@ -23,7 +23,7 @@ const NOT_FOUND: Page = { path: '/', title: 'Sidan finns inte · EnkelLGH', desc
  * Every page gets what search engines, AI tools and link previews read before any JavaScript runs: its own head and
  * its text, rendered by React at build time (src/prerender.tsx). index.html is the landing page; `karta.html`,
  * `om.html`, … sit next to it (Cloudflare serves `/om` from `om.html`), `404.html` says `Sidan finns inte`, and
- * sitemap.xml lists the pages meant for search.
+ * sitemap.xml lists the pages meant for search, and llms.txt describes them for AI tools (one line per page).
  */
 function pages(): Plugin {
   let config: ResolvedConfig;
@@ -57,6 +57,8 @@ function pages(): Plugin {
       const urls = Object.values(PAGES).filter(p => p.index).map(p => `  <url><loc>${SITE}${p.path}</loc></url>`);
       writeFileSync(resolve(outDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+      const lines = Object.values(PAGES).filter(p => p.index && p.path !== '/').map(p => `- [${p.title.split(' · ')[0]}](${SITE}${p.path}): ${p.description}`);
+      writeFileSync(resolve(outDir, 'llms.txt'), `# EnkelLGH\n\n> ${PAGES.hem.description}\n\n## Sidor\n\n${lines.join('\n')}\n`);
     },
   };
 }

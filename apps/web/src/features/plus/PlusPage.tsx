@@ -1,13 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Panel, Stack } from '@frame/core';
 import { ButtonLink, Heading, Text } from '@frame/ui';
+import { JsonLd } from '@frame/site';
 import { BillingPortalButton, CheckoutButton, useAuth, useSubscription } from '@frame/supabase';
 import { ROUTES } from '../../app/useRoute.ts';
+import { SITE } from '../../app/pages.ts';
 import { ContentPage } from '../shell/ContentPage.tsx';
 import { PlanCard } from './PlanCard.tsx';
 import { PLAN } from './plan.ts';
 import styles from './PlusPage.module.css';
 import { SignIn } from './SignIn.tsx';
+
+/** The plan as a product with its price, for search and AI answers. */
+const PRODUCT = {
+  '@context': 'https://schema.org', '@type': 'Product', name: 'EnkelLGH Plus', url: `${SITE}/plus`,
+  description: PLAN.features.map(f => `${f.title}: ${f.text}`).join(' '),
+  offers: { '@type': 'Offer', price: PLAN.price, priceCurrency: 'SEK', url: `${SITE}/plus` },
+};
 
 /** Back from Stripe with ?checkout=success: read once, then dropped from the address so a reload does not repeat it. */
 function useJustPaid() {
@@ -77,6 +86,7 @@ export function PlusPage() {
     <ContentPage title="Plus">
       {justPaid && <Welcome {...wait} />}
       <PlanCard />
+      <JsonLd data={PRODUCT} />
       {next}
     </ContentPage>
   );

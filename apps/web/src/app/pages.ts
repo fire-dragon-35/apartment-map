@@ -26,10 +26,16 @@ export const PAGES = {
     description: 'Med Plus räknas restiden från din egen plats, din sökning sparas och du får mejl om nya annonser som passar. Avsluta när du vill.',
     index: true,
   },
+  'hyresratt-stockholm': {
+    path: '/hyresratt-stockholm',
+    title: 'Så får du hyresrätt i Stockholm snabbt · EnkelLGH',
+    description: 'Kötiden i Stockholm är nästan 9 år. Så kommer du förbi den: hyresvärdar utan kö, nyproduktion, att svara först på nya annonser och andrahand som mellanlandning.',
+    index: true,
+  },
   om: {
     path: '/om',
-    title: 'Om EnkelLGH · Frågor, datakällor, integritet och villkor',
-    description: 'Hur EnkelLGH fungerar: vanliga frågor, vilka sajter annonserna kommer från, kontakt, integritetspolicy och villkor.',
+    title: 'Så fungerar EnkelLGH · Annonser, restid, frågor och villkor',
+    description: 'Varifrån annonserna kommer och hur ofta, hur restiden och priset per kvadratmeter räknas, vanliga frågor, kontakt, integritetspolicy och villkor.',
     index: true,
   },
   konto: {

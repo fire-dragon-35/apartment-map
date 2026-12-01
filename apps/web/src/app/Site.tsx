@@ -7,6 +7,9 @@ import { ComingSoon } from '../features/shell/ComingSoon.tsx';
 import { About } from '../features/shell/About.tsx';
 import { Account } from '../features/shell/Account.tsx';
 import { PlusPage } from '../features/plus/PlusPage.tsx';
+import { GuidePage } from '../features/guides/GuidePage.tsx';
+import { HYRESRATT } from '../features/guides/guides.ts';
+import { PAGES } from './pages.ts';
 import type { RouteId } from './useRoute.ts';
 
 /**
@@ -21,6 +24,7 @@ export function Site({ route, map }: { route: RouteId; map: ReactNode }) {
         : route === 'hem' ? <Landing />
         : route === 'om' ? <About />
         : route === 'plus' ? <PlusPage />
+        : route === 'hyresratt-stockholm' ? <GuidePage guide={HYRESRATT} path={PAGES[route].path} />
         : route === 'konto' ? <Account />
         : <ComingSoon />}
     </AppShell>
