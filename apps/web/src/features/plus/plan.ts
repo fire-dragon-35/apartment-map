@@ -3,14 +3,14 @@ export const PLAN = {
   price: '99',
   unit: 'kr/mån',
   note: 'Inklusive moms. Avsluta när du vill under Konto.',
-  lead: 'Allt i gratisversionen, och fyra verktyg för dig som söker på riktigt:',
+  lead: 'För dig som söker på riktigt: var först, räkna rätt restid och tappa aldrig bort en visning.',
   /** What Plus does in one sentence, after "Plus ...": the same things as `features`; change them together. */
-  summary: 'räknar restiden till din egen plats, mejlar dig nya träffar varje morgon och håller koll på vad du sökt.',
+  summary: 'räknar restiden till ditt jobb, mejlar dig nya annonser varje morgon och håller koll på dina ansökningar och visningar.',
   features: [
-    { title: 'Restid från din plats', text: 'Till jobbet, skolan eller en vän, i stället för T-Centralen.' },
-    { title: 'Nya träffar varje morgon', text: 'Ett mejl med de nya annonserna som passar din sökning.' },
-    { title: 'Anteckningar och markeringar', text: 'Håll koll på vad du sökt, vilka visningar du bokat och vad du sållat bort.' },
-    { title: 'Din statistik', text: 'Hur många du sökt, totalt och per vecka.' },
+    { title: 'Restid till ditt liv', text: 'Minuterna till jobbet, skolan eller en vän, i stället för till T-Centralen.' },
+    { title: 'Var först på nya annonser', text: 'Ett mejl varje morgon med det som kommit ut och passar din sökning.' },
+    { title: 'Full koll på dina ansökningar', text: 'Markera det du sökt, bokade visningar och det du sållat bort, och skriv egna anteckningar.' },
+    { title: 'Se att det går framåt', text: 'Hur många du sökt, totalt och per vecka.' },
   ],
 };
 
