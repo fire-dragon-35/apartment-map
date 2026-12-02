@@ -29,7 +29,7 @@ const HOW: ArticleSection[] = [
 
 /** The doubts people have before they use it or pay. Each answer starts with the answer. */
 const FAQ = [
-  { question: 'Är EnkelLGH gratis?', answer: `Ja. Kartan, filtren och restiden till centrum är gratis och kräver inget konto. Plus kostar ${PLAN.price} ${PLAN.unit} och lägger till restid från din egen plats, sparad sökning med mejl om nya annonser och Sökt och Sålla.` },
+  { question: 'Är EnkelLGH gratis?', answer: `Ja. Kartan, filtren och restiden till centrum är gratis och kräver inget konto. Plus kostar ${PLAN.price} ${PLAN.unit} och lägger till restid från din egen plats, sparad sökning med mejl om nya annonser, anteckningar och markeringar.` },
   { question: 'Hur ansöker jag om en lägenhet?', answer: 'Hos källan. Tryck på källans namn i annonsen så kommer du till originalet. Vi är inte hyresvärd eller förmedlare och ser inte din ansökan.' },
   { question: 'Finns annonsen kvar?', answer: 'Inte säkert. En annons som tas bort under dagen syns hos oss till nästa morgons hämtning, så kontrollera alltid hos källan.' },
   { question: 'Varför skiljer sig restiden från SL-appen?', answer: 'Vi räknar en vanlig morgonresa med väntetid, SL-appen den snabbaste avgången just då. Vår siffra är därför oftast några minuter längre.' },

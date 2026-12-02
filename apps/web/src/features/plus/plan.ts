@@ -5,12 +5,12 @@ export const PLAN = {
   note: 'Inklusive moms. Avsluta när du vill under Konto.',
   lead: 'Allt i gratisversionen, och fyra verktyg för dig som söker på riktigt:',
   /** What Plus does in one sentence, after "Plus ...": the same things as `features`; change them together. */
-  summary: 'räknar restiden till din egen plats, mejlar dig nya träffar varje morgon och låter dig markera, anteckna och räkna det du sökt.',
+  summary: 'räknar restiden till din egen plats, mejlar dig nya träffar varje morgon och håller koll på vad du sökt.',
   features: [
-    { title: 'Restid från din plats', text: 'Välj var restiden räknas till: jobbet, skolan eller en vän. Varje annons visar minuterna dit.' },
-    { title: 'Nya träffar varje morgon', text: 'Spara din sökning så mejlar vi de nya annonser som passar. Du slipper kolla själv.' },
-    { title: 'Sökt, Sålla och anteckningar', text: 'Markera det du sökt (blått) och det du inte vill ha (grått), och skriv egna anteckningar på annonserna.' },
-    { title: 'Din statistik', text: 'Se hur många lägenheter du sökt, totalt och per vecka.' },
+    { title: 'Restid från din plats', text: 'Till jobbet, skolan eller en vän, i stället för T-Centralen.' },
+    { title: 'Nya träffar varje morgon', text: 'Ett mejl med de nya annonserna som passar din sökning.' },
+    { title: 'Anteckningar och markeringar', text: 'Håll koll på vad du sökt och vad du har sållat bort.' },
+    { title: 'Din statistik', text: 'Hur många du sökt, totalt och per vecka.' },
   ],
 };
 
@@ -21,7 +21,7 @@ export const COMPARE: { what: string; free: boolean }[] = [
   { what: 'Restid till T-Centralen', free: true },
   { what: 'Restid från din egen plats', free: false },
   { what: 'Mejl med nya träffar varje morgon', free: false },
-  { what: 'Sökt, Sålla och anteckningar', free: false },
+  { what: 'Anteckningar och markeringar', free: false },
   { what: 'Din statistik', free: false },
 ];
 
