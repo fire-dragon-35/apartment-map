@@ -16,7 +16,7 @@ import { usePinTimes } from '../features/pins/usePinTimes.ts';
 import { useSavedSearch } from '../features/pins/useSavedSearch.ts';
 import { MarksContext } from '../features/listings/marks.tsx';
 import { useMarks } from '../features/listings/useMarks.ts';
-import { useNotes } from '../features/listings/useNotes.ts';
+import { useNotes, type Mine } from '../features/listings/useNotes.ts';
 import { hooks } from './test-hooks.ts';
 
 /** The map page (DESIGN.md §12): state lives here, the features only render and report. */
@@ -35,10 +35,10 @@ export function MapPage() {
   const { marks, canMark, set } = useMarks();
   const { notes, save: saveNote } = useNotes();
   const marking = useMemo(() => ({
-    canMark, set: (id: number, kind: MarkKind) => void set(id, kind), saveNote: (id: number, text: string) => void saveNote(id, text),
+    canMark, set: (id: number, kind: MarkKind) => void set(id, kind), saveNote: (id: number, mine: Mine) => void saveNote(id, mine),
   }), [canMark, set, saveNote]);
   const listings = useMemo(() => (ready && !isCentrum(pin) ? base0.map(l => l.toOwnPin(minutes(l.placeId))) : base0)
-    .map(l => l.withMine(marks.get(l.id)?.kind ?? null, notes.get(l.id) ?? null)), [base0, pin, ready, minutes, marks, notes]);
+    .map(l => l.withMine(marks.get(l.id)?.kind ?? null, notes.get(l.id)?.note || null, notes.get(l.id)?.viewingAt ?? null)), [base0, pin, ready, minutes, marks, notes]);
   // a saved search fills the filters once, when the page opens without filters of its own
   const applied = useRef(false);
   useEffect(() => {

@@ -37,6 +37,8 @@ export class Listing {
   readonly mark: MarkKind | null = null;
   /** the user's own note (Plus), shown under line 3 */
   readonly note: string | null = null;
+  /** the viewing the user booked (Plus), ISO time */
+  readonly viewingAt: string | null = null;
 
   constructor(row: ListingRow, today: string) {
     this.id = row.id!;
@@ -72,8 +74,9 @@ export class Listing {
   }
 
   /** The same listing with the user's mark and note, or none (Plus). */
-  withMine(mark: MarkKind | null, note: string | null): Listing {
-    return mark === this.mark && note === this.note ? this : Object.assign(Object.create(Listing.prototype) as Listing, this, { mark, note });
+  withMine(mark: MarkKind | null, note: string | null, viewingAt: string | null): Listing {
+    return mark === this.mark && note === this.note && viewingAt === this.viewingAt ? this
+      : Object.assign(Object.create(Listing.prototype) as Listing, this, { mark, note, viewingAt });
   }
 
 }

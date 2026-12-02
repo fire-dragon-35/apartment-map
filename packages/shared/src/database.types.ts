@@ -195,14 +195,14 @@ isOneToOne: false
                   Relationships: []
                 },"listing_notes": {
                   Row: {
-                    "listing_id": number,"note": string,"updated_at": string,"user_id": string
+                    "listing_id": number,"note": string,"updated_at": string,"user_id": string,"viewing_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "listing_id": number,"note": string,"updated_at"?: string,"user_id": string
+                    "listing_id": number,"note"?: string,"updated_at"?: string,"user_id": string,"viewing_at"?: string | null
                   }
                   Update: {
-                    "listing_id"?: number,"note"?: string,"updated_at"?: string,"user_id"?: string
+                    "listing_id"?: number,"note"?: string,"updated_at"?: string,"user_id"?: string,"viewing_at"?: string | null
                   }
                   Relationships: []
                 },"saved_searches": {
