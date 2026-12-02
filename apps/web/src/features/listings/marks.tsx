@@ -49,7 +49,7 @@ function NotePopover({ l, anchor, onClose }: { l: Listing; anchor: HTMLElement; 
         onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) box.current?.hidePopover(); }} />
       <div className={styles.noteActions}>
         {l.note && <Button variant="ghost" onClick={() => { latest.current.text = ''; box.current?.hidePopover(); }}>Ta bort</Button>}
-        <Button onClick={() => box.current?.hidePopover()}>Spara</Button>
+        <Button variant="secondary" onClick={() => box.current?.hidePopover()}>Spara</Button>
       </div>
     </div>
   );

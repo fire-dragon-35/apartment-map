@@ -257,9 +257,9 @@ The map page of sections 1 to 11 is one page of a small site. Pages are chosen b
   (one row per user and listing with its `kind` and when it was set; only a paying user sets one). Konto shows the
   user's numbers in a `Stats` band: sökta (since the first), sökta the last 7 days, sökta per week, sållade. Without
   Plus the chips are shown but disabled (title `Ingår i Plus`).
-* **Anteckning (Plus):** a third chip, `Anteckning` with a pencil, opens a small box (280 px, native popover in the
-  top layer, so neither list nor map clips it) right under the chip: a three-line free-text field (at most 300
-  characters) and `Spara`, plus `Ta bort` when there is a note. A tap outside, Escape or `Spara` closes it and saves;
+* **Anteckning (Plus):** a third chip, `Anteckning` with a pencil, opens a small glass box (280 px, translucent with blur like the map popup, native popover in the
+  top layer, so neither list nor map clips it) right under the chip: a three-line grey free-text field without a frame (at most 300
+  characters) and a grey `Spara`, plus `Ta bort` when there is a note. A tap outside, Escape or `Spara` closes it and saves;
   empty text removes the note. The note shows under line 3 as row 5 of the card and popup grid (body colour on
   `--tag`, a 2 px `--applied` line at the left); tapping it opens the box again. Stored in `listing_notes`, readable
   only by its author.
