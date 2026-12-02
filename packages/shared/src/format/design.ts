@@ -14,7 +14,7 @@ export const TOKENS = {
   doneFill: '#D1D1D6', doneEdge: '#AEAEB2', appliedFill: '#5AA9FF', appliedEdge: '#0A6FD9', applied: '#0A6FD9',
   viewingFill: '#FF8AC4', viewingEdge: '#D63384', viewing: '#D63384',
   /** one colour per site, for the Källor toggles (not the sites' own logos or brand colours exactly) */
-  srcQasa: '#E0457B', srcHomeq: '#1F9D6B', srcBostadsformedlingen: '#0B7F8F', srcSamtrygg: '#E07B1F', srcFacebook: '#1C3D8F',
+  srcQasa: '#E0457B', srcHomeq: '#3A9AD9', srcBostadsformedlingen: '#0B7F8F', srcSamtrygg: '#EF6A55', srcFacebook: '#1C3D8F',
   shadowPop: '0 8px 24px rgb(0 0 0 / 14%)', shadowThumb: '0 0 0 1px rgb(0 0 0 / 8%), 0 1px 4px rgb(0 0 0 / 28%)',
 } as const;
 
