@@ -1,4 +1,3 @@
-/* The Filter toggle, a bordered button with an icon and a chevron. The panel floats over the page below it (no reflow). */
 /* One row of equally tall controls; it anchors the filter panel, which spans its width. */
 .toolbar {
   position: relative;
@@ -7,65 +6,17 @@
   align-items: center;
   gap: var(--space-2);
 }
-.summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  cursor: pointer;
-  list-style: none;
-}
-.summary::-webkit-details-marker {
-  display: none;
-}
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  box-sizing: border-box;
-  min-height: var(--control-height);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md, 8px);
-  color: var(--accent);
-  font-weight: 600;
-}
-.toggle:hover,
-.details[open] .toggle {
-  border-color: var(--accent);
-}
-.toggle::after {
-  content: '';
-  width: 6px;
-  height: 6px;
-  margin: 0 var(--space-1) 2px;
-  border-right: 1.75px solid currentColor;
-  border-bottom: 1.75px solid currentColor;
-  transform: rotate(45deg);
-}
-.details[open] .toggle::after {
-  transform: rotate(-135deg) translate(-1px, -1px);
-}
-.summary:focus-visible {
-  outline: none;
-}
-.summary:focus-visible .toggle {
-  box-shadow: var(--focus-ring);
+/* on a phone the three tools share the row at equal width */
+@media (max-width: 639px) {
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 /* the label column is the same on every slider, so the tracks line up */
 .filters {
   display: grid;
   gap: var(--space-3);
-  position: absolute;
-  top: calc(100% + var(--space-2));
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: var(--color-background);
-  box-shadow: var(--shadow-pop);
-  padding: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md, 8px);
 }
 .checks {
   display: flex;

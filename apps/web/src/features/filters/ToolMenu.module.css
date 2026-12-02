@@ -1,0 +1,76 @@
+/* A toolbar tool: a bordered toggle with an icon and a chevron; its panel floats over the page under the whole
+   toolbar (the toolbar is the positioned ancestor), so opening it moves nothing. */
+.details {
+  min-width: 0;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+.summary::-webkit-details-marker {
+  display: none;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 8px);
+  color: var(--accent);
+  font-weight: 600;
+}
+.toggle:hover,
+.details[open] .toggle,
+.toggle[data-active] {
+  border-color: var(--accent);
+}
+.toggle::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 var(--space-1) 2px;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: rotate(45deg);
+}
+.details[open] .toggle::after {
+  transform: rotate(-135deg) translate(-1px, -1px);
+}
+.summary:focus-visible {
+  outline: none;
+}
+.summary:focus-visible .toggle {
+  box-shadow: var(--focus-ring);
+}
+.icon {
+  flex: none;
+}
+.panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-width: 32rem;
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-background);
+  box-shadow: var(--shadow-pop);
+}
+@media (max-width: 639px) {
+  .toggle {
+    width: 100%;
+    justify-content: center;
+    padding: 0 var(--space-2);
+  }
+}

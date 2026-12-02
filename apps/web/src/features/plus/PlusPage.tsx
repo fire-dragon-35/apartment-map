@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Panel, Stack } from '@frame/core';
-import { ButtonLink, Heading, Text } from '@frame/ui';
+import { ButtonLink, Heading, Table, Text } from '@frame/ui';
 import { JsonLd } from '@frame/site';
 import { BillingPortalButton, CheckoutButton, useAuth, useSubscription } from '@frame/supabase';
 import { ROUTES } from '../../app/useRoute.ts';
 import { SITE } from '../../app/pages.ts';
 import { ContentPage } from '../shell/ContentPage.tsx';
 import { PlanCard } from './PlanCard.tsx';
-import { PLAN } from './plan.ts';
+import { COMPARE, PLAN } from './plan.ts';
 import styles from './PlusPage.module.css';
 import { SignIn } from './SignIn.tsx';
 
@@ -87,6 +87,11 @@ export function PlusPage() {
       {justPaid && <Welcome {...wait} />}
       <PlanCard />
       <JsonLd data={PRODUCT} />
+      <Table<(typeof COMPARE)[number]> caption="Gratis och Plus" rowKey={r => r.what} rows={COMPARE} columns={[
+        { key: 'what', header: '', cell: r => r.what },
+        { key: 'free', header: 'Gratis', cell: r => (r.free ? '✓' : '–') },
+        { key: 'plus', header: 'Plus', cell: () => '✓' },
+      ]} />
       {next}
     </ContentPage>
   );
