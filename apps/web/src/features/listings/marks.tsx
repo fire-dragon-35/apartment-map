@@ -1,12 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { NOTE_MAX, type Mine } from './useNotes.ts';
-import { addToCalendar, fromLocalInput, toLocalInput, viewingLabel } from './viewing.ts';
+import { NOTE_MAX } from './useNotes.ts';
 import type { Listing, MarkKind } from './Listing.ts';
 import styles from './Details.module.css';
 
 /** The map page's marks (Plus), for the card and the popup without passing props through the list. */
 export const MarksContext = createContext<{
-  canMark: boolean; set: (id: number, kind: MarkKind) => void; saveNote: (id: number, mine: Mine) => void;
+  canMark: boolean; set: (id: number, kind: MarkKind) => void; saveNote: (id: number, text: string) => void;
 }>({ canMark: false, set: () => {}, saveNote: () => {} });
 
 const PENCIL = 'M13.5 4.5l2 2L7 15H5v-2l8.5-8.5Z';
@@ -22,9 +21,8 @@ function NotePopover({ l, anchor, onClose }: { l: Listing; anchor: HTMLElement; 
   const { saveNote } = useContext(MarksContext);
   const box = useRef<HTMLDivElement>(null);
   const [text, setText] = useState(l.note ?? '');
-  const [when, setWhen] = useState(toLocalInput(l.viewingAt));
-  const latest = useRef({ text, when, l, saveNote, onClose });
-  latest.current = { text, when, l, saveNote, onClose };
+  const latest = useRef({ text, l, saveNote, onClose });
+  latest.current = { text, l, saveNote, onClose };
 
   // once, when it opens: place it, show it, and save on close (later renders only change the text)
   useEffect(() => {
@@ -35,9 +33,8 @@ function NotePopover({ l, anchor, onClose }: { l: Listing; anchor: HTMLElement; 
     el.style.left = `${Math.max(8, Math.min(r.left, innerWidth - POP_WIDTH - 8)) + scrollX}px`;
     const closed = (e: Event) => {
       if ((e as ToggleEvent).newState !== 'closed') return;
-      const { text: t, when: w, l: now, saveNote: save, onClose: close } = latest.current;
-      const at = fromLocalInput(w);
-      if (t.trim() !== (now.note ?? '') || at !== now.viewingAt) save(now.id, { note: t, viewingAt: at });
+      const { text: t, l: now, saveNote: save, onClose: close } = latest.current;
+      if (t.trim() !== (now.note ?? '')) save(now.id, t);
       close();
     };
     el.addEventListener('toggle', closed);
@@ -49,16 +46,11 @@ function NotePopover({ l, anchor, onClose }: { l: Listing; anchor: HTMLElement; 
   return (
     <div ref={box} popover="auto" className={styles.notePop} aria-label="Anteckning">
       <textarea className={styles.noteText} rows={3} maxLength={NOTE_MAX} value={text} aria-label="Anteckning, bara du ser den"
-        placeholder="Ringde i dag, ta med intyg …" onChange={e => setText(e.target.value)}
+        placeholder="Visning lör 14, ringde i dag …" onChange={e => setText(e.target.value)}
         onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) box.current?.hidePopover(); }} />
-      <label className={styles.noteWhen}>
-        <span>Visning</span>
-        <input type="datetime-local" className={styles.noteText} value={when} onChange={e => setWhen(e.target.value)} />
-      </label>
       <div className={styles.noteActions}>
         {/* small chips like the ones that opened the box, not full-size buttons */}
-        {when && <button type="button" className={`${styles.source} ${styles.mark}`} onClick={() => addToCalendar(l, fromLocalInput(when)!)}>Lägg i kalendern</button>}
-        {(l.note || l.viewingAt) && <button type="button" className={`${styles.source} ${styles.mark}`} onClick={() => { latest.current.text = ''; latest.current.when = ''; box.current?.hidePopover(); }}>Ta bort</button>}
+        {l.note && <button type="button" className={`${styles.source} ${styles.mark}`} onClick={() => { latest.current.text = ''; box.current?.hidePopover(); }}>Ta bort</button>}
         <button type="button" className={`${styles.source} ${styles.mark}`} onClick={() => box.current?.hidePopover()}>Spara</button>
       </div>
     </div>
@@ -69,8 +61,7 @@ function NotePopover({ l, anchor, onClose }: { l: Listing; anchor: HTMLElement; 
 function useNoteBox(l: Listing) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const box = anchor && <NotePopover l={l} anchor={anchor} onClose={() => setAnchor(null)} />;
-  // the tap is the box's alone: it does not also select the card it sits in
-  return { open: (e: { currentTarget: HTMLElement; stopPropagation: () => void }) => { e.stopPropagation(); setAnchor(e.currentTarget); }, box };
+  return { open: (e: { currentTarget: HTMLElement }) => setAnchor(e.currentTarget), box };
 }
 
 /** "Anteckning" (Plus): opens the note box. Shown to everyone, unavailable without Plus. */
@@ -80,7 +71,7 @@ export function NoteChip({ l }: { l: Listing }) {
   return (
     <>
       <button type="button" className={`${styles.source} ${styles.mark}`} title={canMark ? undefined : 'Ingår i Plus'}
-        aria-pressed={!!(l.note || l.viewingAt)} disabled={!canMark} onClick={open}>
+        aria-pressed={!!l.note} disabled={!canMark} onClick={open}>
         <svg className={styles.markIcon} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d={PENCIL} />
         </svg>
@@ -91,19 +82,11 @@ export function NoteChip({ l }: { l: Listing }) {
   );
 }
 
-/** The user's viewing and note under line 3; tapping them opens the note box. */
+/** The user's note under line 3; tapping it opens the note box. */
 export function NoteLine({ l }: { l: Listing }) {
   const { open, box } = useNoteBox(l);
-  if (!l.note && !l.viewingAt) return null;
-  return (
-    <>
-      <button type="button" className={styles.note} onClick={open}>
-        {l.viewingAt && <strong className={styles.noteViewing}>Visning {viewingLabel(l.viewingAt)}</strong>}
-        {l.note}
-      </button>
-      {box}
-    </>
-  );
+  if (!l.note) return null;
+  return <><button type="button" className={styles.note} onClick={open}>{l.note}</button>{box}</>;
 }
 
 const LABEL: Record<MarkKind, [off: string, on: string]> = { sallad: ['Sålla', 'Sållad'], sokt: ['Sökt', 'Sökt'] };

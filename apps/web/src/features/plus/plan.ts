@@ -9,7 +9,7 @@ export const PLAN = {
   features: [
     { title: 'Restid från din plats', text: 'Till jobbet, skolan eller en vän, i stället för T-Centralen.' },
     { title: 'Nya träffar varje morgon', text: 'Ett mejl med de nya annonserna som passar din sökning.' },
-    { title: 'Anteckningar och visningar', text: 'Håll koll på vad du sökt, vad du sållat bort och när du ska på visning.' },
+    { title: 'Anteckningar och markeringar', text: 'Håll koll på vad du sökt och vad du har sållat bort.' },
     { title: 'Din statistik', text: 'Hur många du sökt, totalt och per vecka.' },
   ],
 };
@@ -21,7 +21,7 @@ export const COMPARE: { what: string; free: boolean }[] = [
   { what: 'Restid till T-Centralen', free: true },
   { what: 'Restid från din egen plats', free: false },
   { what: 'Mejl med nya träffar varje morgon', free: false },
-  { what: 'Anteckningar, markeringar och visningstider', free: false },
+  { what: 'Anteckningar och markeringar', free: false },
   { what: 'Din statistik', free: false },
 ];
 
