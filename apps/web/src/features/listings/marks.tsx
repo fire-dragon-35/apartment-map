@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { Button } from '@frame/ui';
 import { NOTE_MAX } from './useNotes.ts';
 import type { Listing, MarkKind } from './Listing.ts';
 import styles from './Details.module.css';
@@ -48,8 +47,9 @@ function NotePopover({ l, anchor, onClose }: { l: Listing; anchor: HTMLElement; 
         placeholder="Visning lör 14, ringde i dag …" onChange={e => setText(e.target.value)}
         onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) box.current?.hidePopover(); }} />
       <div className={styles.noteActions}>
-        {l.note && <Button variant="ghost" onClick={() => { latest.current.text = ''; box.current?.hidePopover(); }}>Ta bort</Button>}
-        <Button variant="secondary" onClick={() => box.current?.hidePopover()}>Spara</Button>
+        {/* small chips like the ones that opened the box, not full-size buttons */}
+        {l.note && <button type="button" className={`${styles.source} ${styles.mark}`} onClick={() => { latest.current.text = ''; box.current?.hidePopover(); }}>Ta bort</button>}
+        <button type="button" className={`${styles.source} ${styles.mark}`} onClick={() => box.current?.hidePopover()}>Spara</button>
       </div>
     </div>
   );
