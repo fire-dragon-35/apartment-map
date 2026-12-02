@@ -193,6 +193,18 @@ isOneToOne: false
                     "created_at"?: string,"kind"?: string,"listing_id"?: number,"user_id"?: string
                   }
                   Relationships: []
+                },"listing_notes": {
+                  Row: {
+                    "listing_id": number,"note": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "listing_id": number,"note": string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "listing_id"?: number,"note"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: []
                 },"saved_searches": {
                   Row: {
                     "alerts": boolean,"filters": Json,"id": number,"last_sent_on": string | null,"user_id": string

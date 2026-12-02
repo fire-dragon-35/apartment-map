@@ -35,6 +35,8 @@ export class Listing {
   readonly contractOk: boolean;
   /** the user's mark (Plus): `sallad` grey, `sokt` blue, on the map and in the list */
   readonly mark: MarkKind | null = null;
+  /** the user's own note (Plus), shown under line 3 */
+  readonly note: string | null = null;
 
   constructor(row: ListingRow, today: string) {
     this.id = row.id!;
@@ -69,9 +71,9 @@ export class Listing {
     return Object.assign(Object.create(Listing.prototype) as Listing, this, { t: minutes ?? Number.POSITIVE_INFINITY, approx: true });
   }
 
-  /** The same listing with the user's mark, or none (Plus). */
-  withMark(mark: MarkKind | null): Listing {
-    return mark === this.mark ? this : Object.assign(Object.create(Listing.prototype) as Listing, this, { mark });
+  /** The same listing with the user's mark and note, or none (Plus). */
+  withMine(mark: MarkKind | null, note: string | null): Listing {
+    return mark === this.mark && note === this.note ? this : Object.assign(Object.create(Listing.prototype) as Listing, this, { mark, note });
   }
 
 }

@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from 'react';
 import { fmt, priceChip, SEP, TOKENS } from '@lk/shared';
 import { Badge, Text, type TextProps } from '@frame/ui';
 import type { Listing } from './Listing.ts';
-import { MarkBox } from './marks.tsx';
+import { MarkBox, NoteChip, NoteLine } from './marks.tsx';
 import styles from './Details.module.css';
 
 /** One datum of DESIGN.md §5; `data-a` names it for the page rules test. */
@@ -55,27 +55,31 @@ export function Details({ l }: { l: Listing }) {
 }
 
 /**
- * DESIGN.md §7 line 3, full width: avtal · källa · ålder · Sökt · Sålla. The källa chip is the link to the original ad. The line is
+ * DESIGN.md §7 line 3, full width: avtal · källa · ålder · Sökt · Sålla · Anteckning, and the user's note under it. The källa chip is the link to the original ad. The line is
  * outside the card's button (a link cannot sit inside a button), so it passes clicks through to the card, except the chip.
  */
 export function Meta({ l, today }: { l: Listing; today: string }) {
   const alder = fmt.alder(l.firstSeen, today);
   return (
-    <Text data-meta data-line="3" {...T3} className={styles.meta}>
-      <Joined parts={[
-        <Atom key="a" name="avtal" {...T3} nowrap>{fmt.avtal(l.start, l.end, today)}</Atom>,
-        l.url
-          ? <a key="c" data-a="kalla" className={styles.source} href={l.url} target="_blank" rel="noopener noreferrer">
-              {l.sourceName}
-              <svg className={styles.sourceIcon} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M11 3.5h5.5V9M16.5 3.5 9 11M8 4.5H4.5v11h11V12" />
-              </svg>
-            </a>
-          : <span key="c" data-a="kalla" className={styles.source}>{l.sourceName}</span>,
-        alder ? <Atom key="d" name="alder" {...T3}>{alder}</Atom> : null,
-        <MarkBox key="s" l={l} kind="sokt" />,
-        <MarkBox key="m" l={l} kind="sallad" />,
-      ]} />
-    </Text>
+    <>
+      <Text data-meta data-line="3" {...T3} className={styles.meta}>
+        <Joined parts={[
+          <Atom key="a" name="avtal" {...T3} nowrap>{fmt.avtal(l.start, l.end, today)}</Atom>,
+          l.url
+            ? <a key="c" data-a="kalla" className={styles.source} href={l.url} target="_blank" rel="noopener noreferrer">
+                {l.sourceName}
+                <svg className={styles.sourceIcon} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M11 3.5h5.5V9M16.5 3.5 9 11M8 4.5H4.5v11h11V12" />
+                </svg>
+              </a>
+            : <span key="c" data-a="kalla" className={styles.source}>{l.sourceName}</span>,
+          alder ? <Atom key="d" name="alder" {...T3}>{alder}</Atom> : null,
+          <MarkBox key="s" l={l} kind="sokt" />,
+          <MarkBox key="m" l={l} kind="sallad" />,
+          <NoteChip key="n" l={l} />,
+        ]} />
+      </Text>
+      <NoteLine l={l} />
+    </>
   );
 }

@@ -20,7 +20,7 @@ export const PRIVACY: LegalDoc = {
     ] },
     { title: 'Med konto', body: [
       'E-postadress: för inloggning (en länk skickas till dig) och, om du slår på det, för mejl om nya annonser. Grund: avtalet med dig.',
-      'Din egen plats, din sparade sökning och vilka annonser du markerat som sökta eller sållade: för att räkna restider, skicka bevakningar, visa det du redan markerat och räkna din statistik. Grund: avtalet med dig.',
+      'Din egen plats, din sparade sökning och vilka annonser du markerat som sökta eller sållade och dina anteckningar på dem: för att räkna restider, skicka bevakningar, visa det du redan markerat och räkna din statistik. Grund: avtalet med dig.',
       'Abonnemang: Stripe sköter betalningen. Vi får aldrig dina kortuppgifter, bara om abonnemanget är aktivt. Kvitton och betalningar sparas i sju år enligt bokföringslagen.',
     ] },
     { title: 'Vilka vi delar med', body: [
