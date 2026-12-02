@@ -183,14 +183,14 @@ isOneToOne: false
                   ]
                 },"listing_marks": {
                   Row: {
-                    "created_at": string,"kind": string,"listing_id": number,"user_id": string
+                    "created_at": string,"kind": string,"listing_id": number,"user_id": string,"viewing_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"kind"?: string,"listing_id": number,"user_id": string
+                    "created_at"?: string,"kind"?: string,"listing_id": number,"user_id": string,"viewing_at"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"kind"?: string,"listing_id"?: number,"user_id"?: string
+                    "created_at"?: string,"kind"?: string,"listing_id"?: number,"user_id"?: string,"viewing_at"?: string | null
                   }
                   Relationships: []
                 },"listing_notes": {

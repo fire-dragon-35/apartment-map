@@ -55,7 +55,7 @@ export function Details({ l }: { l: Listing }) {
 }
 
 /**
- * DESIGN.md §7 line 3, full width: avtal · källa · ålder · Sökt · Sålla · Anteckning, and the user's note under it. The källa chip is the link to the original ad. The line is
+ * DESIGN.md §7 line 3, full width: avtal · källa · ålder · Sökt · Visning · Sålla · Anteckning, and the user's note under it. The källa chip is the link to the original ad. The line is
  * outside the card's button (a link cannot sit inside a button), so it passes clicks through to the card, except the chip.
  */
 export function Meta({ l, today }: { l: Listing; today: string }) {
@@ -75,6 +75,7 @@ export function Meta({ l, today }: { l: Listing; today: string }) {
             : <span key="c" data-a="kalla" className={styles.source}>{l.sourceName}</span>,
           alder ? <Atom key="d" name="alder" {...T3}>{alder}</Atom> : null,
           <MarkBox key="s" l={l} kind="sokt" />,
+        <MarkBox key="v" l={l} kind="visning" />,
           <MarkBox key="m" l={l} kind="sallad" />,
           <NoteChip key="n" l={l} />,
         ]} />

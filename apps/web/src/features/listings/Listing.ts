@@ -1,8 +1,8 @@
 /** One listing as the page needs it: the database row plus the rules of DESIGN.md that depend only on the row. */
 import { contractOk, isBelowMarket, omrade, pinRadius, SOURCE_NAMES, tags, type Database, type Source } from '@lk/shared';
 
-/** Sålla: handled, not of interest (grey). Sökt: applied for (blue). */
-export type MarkKind = 'sallad' | 'sokt';
+/** Sålla: handled, not of interest (grey). Sökt: applied for (blue). Visning: a viewing booked (pink). */
+export type MarkKind = 'sallad' | 'sokt' | 'visning';
 
 export type ListingRow = Database['public']['Views']['listings_karlaplan']['Row'];
 
@@ -35,6 +35,8 @@ export class Listing {
   readonly contractOk: boolean;
   /** the user's mark (Plus): `sallad` grey, `sokt` blue, on the map and in the list */
   readonly mark: MarkKind | null = null;
+  /** with mark `visning`: when, ISO time */
+  readonly viewingAt: string | null = null;
   /** the user's own note (Plus), shown under line 3 */
   readonly note: string | null = null;
 
@@ -72,8 +74,9 @@ export class Listing {
   }
 
   /** The same listing with the user's mark and note, or none (Plus). */
-  withMine(mark: MarkKind | null, note: string | null): Listing {
-    return mark === this.mark && note === this.note ? this : Object.assign(Object.create(Listing.prototype) as Listing, this, { mark, note });
+  withMine(mark: MarkKind | null, viewingAt: string | null, note: string | null): Listing {
+    return mark === this.mark && viewingAt === this.viewingAt && note === this.note ? this
+      : Object.assign(Object.create(Listing.prototype) as Listing, this, { mark, viewingAt, note });
   }
 
 }

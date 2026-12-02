@@ -79,6 +79,7 @@
 }
 .noteActions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-1);
   margin-top: var(--space-2);
@@ -133,6 +134,9 @@ a.source:hover {
 }
 .mark[data-kind='sokt'][aria-pressed='true'] {
   color: var(--applied);
+}
+.mark[data-kind='visning'][aria-pressed='true'] {
+  color: var(--viewing);
 }
 .mark:disabled {
   cursor: default;

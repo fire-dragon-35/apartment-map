@@ -35,10 +35,10 @@ export function MapPage() {
   const { marks, canMark, set } = useMarks();
   const { notes, save: saveNote } = useNotes();
   const marking = useMemo(() => ({
-    canMark, set: (id: number, kind: MarkKind) => void set(id, kind), saveNote: (id: number, text: string) => void saveNote(id, text),
+    canMark, set: (id: number, kind: MarkKind, viewingAt?: string | null) => void set(id, kind, viewingAt), saveNote: (id: number, text: string) => void saveNote(id, text),
   }), [canMark, set, saveNote]);
   const listings = useMemo(() => (ready && !isCentrum(pin) ? base0.map(l => l.toOwnPin(minutes(l.placeId))) : base0)
-    .map(l => l.withMine(marks.get(l.id)?.kind ?? null, notes.get(l.id) ?? null)), [base0, pin, ready, minutes, marks, notes]);
+    .map(l => l.withMine(marks.get(l.id)?.kind ?? null, marks.get(l.id)?.viewingAt ?? null, notes.get(l.id) ?? null)), [base0, pin, ready, minutes, marks, notes]);
   // a saved search fills the filters once, when the page opens without filters of its own
   const applied = useRef(false);
   useEffect(() => {

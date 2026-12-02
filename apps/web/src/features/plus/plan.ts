@@ -9,7 +9,7 @@ export const PLAN = {
   features: [
     { title: 'Restid från din plats', text: 'Till jobbet, skolan eller en vän, i stället för T-Centralen.' },
     { title: 'Nya träffar varje morgon', text: 'Ett mejl med de nya annonserna som passar din sökning.' },
-    { title: 'Anteckningar och markeringar', text: 'Håll koll på vad du sökt och vad du har sållat bort.' },
+    { title: 'Anteckningar och markeringar', text: 'Håll koll på vad du sökt, vilka visningar du bokat och vad du sållat bort.' },
     { title: 'Din statistik', text: 'Hur många du sökt, totalt och per vecka.' },
   ],
 };

@@ -27,7 +27,8 @@ const Pin = memo(function Pin({ l, on, hot, renderer, onSelect, onHover, registe
     const band = priceBand(l.kpm) ?? PRICE_UNKNOWN;
     // checked off (Plus): grey, so the price colours are left for what is still open
     const [fill, edge] = l.mark === 'sallad' ? [TOKENS.doneFill, TOKENS.doneEdge]
-      : l.mark === 'sokt' ? [TOKENS.appliedFill, TOKENS.appliedEdge] : [band.color, band.edge];
+      : l.mark === 'sokt' ? [TOKENS.appliedFill, TOKENS.appliedEdge]
+      : l.mark === 'visning' ? [TOKENS.viewingFill, TOKENS.viewingEdge] : [band.color, band.edge];
     return { fillColor: fill, fillOpacity: lit ? 1 : 0.9, color: lit ? TOKENS.selected : edge, weight: lit ? 2 : 1.5, bubblingMouseEvents: false };
   }, [l.kpm, l.mark, lit]);
   // the lit pin is drawn on top of its neighbours

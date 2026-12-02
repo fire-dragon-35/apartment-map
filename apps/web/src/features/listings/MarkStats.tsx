@@ -5,17 +5,16 @@ import { useMarks, type Mark } from './useMarks.ts';
 
 const WEEK = 7 * 864e5;
 
-/** What the user's marks add up to: applied for, in the last 7 days, per week since the first, and handled. */
+/** What the user's marks add up to: applied for (and in the last 7 days), viewings booked, and handled. */
 function count(marks: Iterable<Mark>, now: number) {
   const all = [...marks], sokt = all.filter(m => m.kind === 'sokt');
   const first = Math.min(...sokt.map(m => Date.parse(m.at)));
-  const weeks = Math.max(1, (now - first) / WEEK);
   return {
     sokt: sokt.length,
     week: sokt.filter(m => now - Date.parse(m.at) < WEEK).length,
-    perWeek: sokt.length ? Math.round((sokt.length / weeks) * 10) / 10 : 0,
     since: sokt.length ? new Date(first).toISOString().slice(0, 10) : null,
-    sallad: all.length - sokt.length,
+    visning: all.filter(m => m.kind === 'visning').length,
+    sallad: all.filter(m => m.kind === 'sallad').length,
   };
 }
 
@@ -23,13 +22,13 @@ function count(marks: Iterable<Mark>, now: number) {
 export function MarkStats() {
   const { marks, canMark } = useMarks();
   if (!canMark) return null;
-  if (!marks.size) return <Text as="p" size="sm" tone="muted" align="center">Markera annonser som Sökt eller Sålla på kartan, så räknas de här.</Text>;
+  if (!marks.size) return <Text as="p" size="sm" tone="muted" align="center">Markera annonser som Sökt, Visning eller Sålla på kartan, så räknas de här.</Text>;
   const c = count(marks.values(), Date.now());
   return (
     <Stats label="Din sökning" items={[
       { value: String(c.sokt), label: c.since ? `sökta sedan ${fmt.datum(c.since)}` : 'sökta' },
       { value: String(c.week), label: 'sökta senaste 7 dagarna' },
-      { value: String(c.perWeek).replace('.', ','), label: 'sökta per vecka' },
+      { value: String(c.visning), label: 'visningar bokade' },
       { value: String(c.sallad), label: 'sållade' },
     ]} />
   );
