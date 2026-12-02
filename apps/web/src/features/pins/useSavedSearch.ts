@@ -19,7 +19,8 @@ export function useSavedSearch() {
   const save = useCallback(async (filters: PageFilters, alerts: boolean) => {
     if (!user) return;
     const kept: Partial<PageFilters> = { ...filters };
-    delete kept.onlyNew;   // "Bara nya" is a view, not part of the search
+    delete kept.onlyNew;   // "Bara nya" and "Dölj sållade" are views, not part of the search
+    delete kept.hideSorted;
     const { error: e } = await client.from('saved_searches').upsert({ user_id: user.id, filters: kept, alerts }, { onConflict: 'user_id' });
     setError(e?.message ?? null);
     if (!e) setSaved({ filters: kept, alerts });

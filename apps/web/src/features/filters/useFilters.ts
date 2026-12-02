@@ -17,12 +17,13 @@ function read(): PageFilters {
     const v = Number(q.get(name) ?? remembered[name]);
     return Number.isFinite(v) && (q.has(name) || remembered[name] !== undefined) ? clamp(v, RANGE[name]) : DEFAULT_FILTERS[name];
   };
-  return { min: pick('min'), rent: pick('rent'), kpm: pick('kpm'), m2: pick('m2'), m2Max: pick('m2Max'), rooms: pick('rooms'), roomsMax: pick('roomsMax'), onlyNew: q.get('new') === '1' };
+  return { min: pick('min'), rent: pick('rent'), kpm: pick('kpm'), m2: pick('m2'), m2Max: pick('m2Max'), rooms: pick('rooms'), roomsMax: pick('roomsMax'), onlyNew: q.get('new') === '1',
+    hideSorted: q.has('dolj') ? q.get('dolj') === '1' : remembered.hideSorted === true };
 }
 
 /**
- * The filter state. The URL query is the shareable truth (?min=25&rent=15000&kpm=400&m2=30&m2Max=50&rooms=2&roomsMax=3&new=1, only what differs from the
- * defaults); the sliders are also remembered in the browser as before. "Bara nya" is never remembered.
+ * The filter state. The URL query is the shareable truth (?min=25&rent=15000&kpm=400&m2=30&m2Max=50&rooms=2&roomsMax=3&new=1&dolj=1, only what differs from the
+ * defaults); the sliders and "Dölj sållade" are also remembered in the browser. "Bara nya" is never remembered.
  */
 export function useFilters(): [PageFilters, (change: Partial<PageFilters>) => void] {
   const [filters, setFilters] = useState(read);
@@ -32,9 +33,10 @@ export function useFilters(): [PageFilters, (change: Partial<PageFilters>) => vo
       const q = new URLSearchParams();
       for (const k of NUM) if (filters[k] !== DEFAULT_FILTERS[k]) q.set(k, String(filters[k]));
       if (filters.onlyNew) q.set('new', '1');
+      if (filters.hideSorted) q.set('dolj', '1');
       // only the query changes: the path is the page (/karta)
       history.replaceState(null, '', `${location.pathname}${q.size ? `?${q}` : ''}${location.hash}`);
-      try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(NUM.map(k => [k, filters[k]])))); } catch { /* private mode */ }
+      try { localStorage.setItem(KEY, JSON.stringify({ ...Object.fromEntries(NUM.map(k => [k, filters[k]])), hideSorted: filters.hideSorted })); } catch { /* private mode */ }
     }, 300);
     return () => clearTimeout(t);
   }, [filters]);

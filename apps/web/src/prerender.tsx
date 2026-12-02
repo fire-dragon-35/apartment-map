@@ -29,7 +29,7 @@ function MapStandIn() {
   return (
     <Page>
       <Page.Header>
-        <Header filters={DEFAULT_FILTERS} onFilters={none} shown={0} newCount={0} loaded={false} error={null}>
+        <Header filters={DEFAULT_FILTERS} onFilters={none} shown={0} newCount={0} loaded={false} error={null} canHide={false}>
           <PinBar pins={[CENTRUM_PIN]} canEdit={false} onReset={none} placing={false} onPlacing={none} alerts={false} onSave={none} saved={false} error={null} />
         </Header>
       </Page.Header>

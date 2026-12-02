@@ -31,10 +31,12 @@ export function cssVariables(): Record<string, string> {
 export const SOURCE_COLORS: Record<string, string> = {};
 export const SOURCE_OTHER = TOKENS.text2;
 
-export interface PageFilters { min: number; rent: number; kpm: number; m2: number; m2Max: number; rooms: number; roomsMax: number; onlyNew: boolean }
+export interface PageFilters { min: number; rent: number; kpm: number; m2: number; m2Max: number; rooms: number; roomsMax: number; onlyNew: boolean;
+  /** Plus: leave out what the user has sållat */
+  hideSorted: boolean }
 export const DEFAULT_FILTERS: PageFilters = {
   min: 30, rent: SLIDERS.rent.max, kpm: SLIDERS.kpm.max, m2: SLIDERS.m2.min, m2Max: SLIDERS.m2.max,
-  rooms: SLIDERS.rooms.min, roomsMax: SLIDERS.rooms.max, onlyNew: false,
+  rooms: SLIDERS.rooms.min, roomsMax: SLIDERS.rooms.max, onlyNew: false, hideSorted: false,
 };
 
 /** DESIGN.md §10 page filters, without "Bara nya" (R8 counts the new ones within these): restid, hyra, kr/m², storlek, rum, contract. An end of a slider is no limit. */

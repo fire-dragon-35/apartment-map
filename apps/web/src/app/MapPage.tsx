@@ -61,12 +61,12 @@ export function MapPage() {
   const shownSort = useDeferredValue(sort);
   // R8: the "nya" count is within the other filters; "Bara nya" only narrows the list
   const { visible, newCount } = useMemo(() => {
-    const base = listings.filter(l => passesFilters(l, shownFilters));
+    const base = listings.filter(l => passesFilters(l, shownFilters) && !(canMark && shownFilters.hideSorted && l.mark === 'sallad'));
     return {
       newCount: base.filter(l => l.isNew).length,
       visible: sortListings(base.filter(l => !shownFilters.onlyNew || l.isNew), shownSort),
     };
-  }, [listings, shownFilters, shownSort]);
+  }, [listings, shownFilters, shownSort, canMark]);
   const selected = useMemo(() => visible.find(l => l.id === selectedId) ?? null, [visible, selectedId]);
 
   /** A filter change refilters, closes the popup and keeps the map where it is. */
@@ -93,7 +93,7 @@ export function MapPage() {
     <MarksContext.Provider value={marking}>
     <Page>
       <Page.Header>
-        <Header filters={filters} onFilters={changeFilters}
+        <Header filters={filters} onFilters={changeFilters} canHide={canMark}
           shown={visible.length} newCount={newCount} loaded={loaded} error={error}>
         <PinBar pins={pins} canEdit={canEdit} onReset={() => void reset()} placing={placing} onPlacing={on => { setSelectedId(null); setPlacing(on); }}
           alerts={saved?.alerts ?? false} onSave={a => void save(filters, a)} saved={!!saved} error={pinError ?? timesError ?? saveError} />

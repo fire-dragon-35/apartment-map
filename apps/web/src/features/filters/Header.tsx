@@ -13,6 +13,8 @@ interface Props {
   newCount: number;
   loaded: boolean;
   error: Error | null;
+  /** Plus: "Dölj sållade" can be used */
+  canHide: boolean;
   /** the rest of the toolbar, beside Filter */
   children: ReactNode;
 }
@@ -20,7 +22,7 @@ interface Props {
 const isDefault = (f: PageFilters) => (Object.keys(DEFAULT_FILTERS) as (keyof PageFilters)[]).every(k => f[k] === DEFAULT_FILTERS[k]);
 
 /** DESIGN.md §4.1: title, meta line and the toolbar: Filter, then Centrum and Bevaka (the pin bar). */
-export function Header({ filters, onFilters, shown, newCount, loaded, error, children }: Props) {
+export function Header({ filters, onFilters, shown, newCount, loaded, error, canHide, children }: Props) {
   return (
     <Stack gap={2}>
       <Heading level={3} as="h1">Lägenheter i Stockholm</Heading>
@@ -43,6 +45,8 @@ export function Header({ filters, onFilters, shown, newCount, loaded, error, chi
             <div className={styles.footer}>
               <div className={styles.checks}>
                 <Checkbox id="f-new" label="Bara nya" checked={filters.onlyNew} onChange={e => onFilters({ onlyNew: e.target.checked })} />
+                <Checkbox id="f-hide" label="Dölj sållade" title={canHide ? undefined : 'Ingår i Plus'} disabled={!canHide}
+                  checked={canHide && filters.hideSorted} onChange={e => onFilters({ hideSorted: e.target.checked })} />
               </div>
               <Button type="button" variant="secondary" disabled={isDefault(filters)} onClick={() => onFilters(DEFAULT_FILTERS)}>Återställ</Button>
             </div>
