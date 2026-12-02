@@ -257,7 +257,7 @@ The map page of sections 1 to 11 is one page of a small site. Pages are chosen b
   (one row per user and listing with its `kind` and when it was set; only a paying user sets one). Konto shows the
   user's numbers in a `Stats` band: sökta (since the first), sökta the last 7 days, sökta per week, sållade. Without
   Plus the chips are shown but disabled (title `Ingår i Plus`).
-* **Anteckning (Plus):** a third chip, `Anteckning` with a pencil, opens a `Dialog` with one `Input` (`Bara du ser
-  den`, at most 300 characters; `Spara`, `Ta bort`, `Avbryt`). The note shows under line 3 as row 5 of the card and
-  popup grid (body colour on `--tag`, a 2 px `--applied` line at the left), and tapping it edits it. Stored in
-  `listing_notes`, readable only by its author.
+* **Anteckning (Plus):** a third chip, `Anteckning` with a pencil, opens a one-line `Input` in place under line 3
+  (row 5 of the card and popup grid; at most 300 characters; Enter or leaving the field saves, Escape cancels, empty
+  text removes the note). No dialog. The saved note shows in the same row (body colour on `--tag`, a 2 px `--applied`
+  line at the left), and tapping it opens the field again. Stored in `listing_notes`, readable only by its author.

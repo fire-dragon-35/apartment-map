@@ -1,19 +1,24 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useState } from 'react';
+import { Input } from '@frame/ui';
+import { NOTE_MAX } from './useNotes.ts';
 import type { Listing, MarkKind } from './Listing.ts';
 import styles from './Details.module.css';
 
 /** The map page's marks (Plus), for the card and the popup without passing props through the list. */
-export const MarksContext = createContext<{ canMark: boolean; set: (id: number, kind: MarkKind) => void; editNote: (l: Listing) => void }>(
-  { canMark: false, set: () => {}, editNote: () => {} });
+export const MarksContext = createContext<{
+  canMark: boolean; set: (id: number, kind: MarkKind) => void;
+  /** the listing whose note is open for writing, at most one */
+  editing: number | null; editNote: (id: number | null) => void; saveNote: (id: number, text: string) => void;
+}>({ canMark: false, set: () => {}, editing: null, editNote: () => {}, saveNote: () => {} });
 
 const PENCIL = 'M13.5 4.5l2 2L7 15H5v-2l8.5-8.5Z';
 
-/** "Anteckning" (Plus): opens the note dialog. Shown to everyone, unavailable without Plus. */
+/** "Anteckning" (Plus): opens the note line under the listing for writing. Shown to everyone, unavailable without Plus. */
 export function NoteChip({ l }: { l: Listing }) {
-  const { canMark, editNote } = useContext(MarksContext);
+  const { canMark, editing, editNote } = useContext(MarksContext);
   return (
     <button type="button" className={`${styles.source} ${styles.mark}`} title={canMark ? undefined : 'Ingår i Plus'}
-      aria-pressed={!!l.note} disabled={!canMark} onClick={() => editNote(l)}>
+      aria-pressed={!!l.note} aria-expanded={editing === l.id} disabled={!canMark} onClick={() => editNote(editing === l.id ? null : l.id)}>
       <svg className={styles.markIcon} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={PENCIL} />
       </svg>
@@ -22,11 +27,27 @@ export function NoteChip({ l }: { l: Listing }) {
   );
 }
 
-/** The user's note under line 3; tapping it edits it. */
+/** Written in place under line 3: Enter or leaving the field saves, Escape cancels, empty text removes the note. */
+function NoteField({ l }: { l: Listing }) {
+  const { editNote, saveNote } = useContext(MarksContext);
+  const [text, setText] = useState(l.note ?? '');
+  const done = (save: boolean) => { if (save && text.trim() !== (l.note ?? '')) saveNote(l.id, text); editNote(null); };
+  return (
+    <div className={styles.noteField}>
+      {/* eslint-disable-next-line jsx-a11y/no-autofocus -- opened by the user's own tap on Anteckning */}
+      <Input aria-label="Anteckning, bara du ser den" value={text} maxLength={NOTE_MAX} autoFocus placeholder="Visning lör 14, ringde i dag …"
+        onChange={e => setText(e.target.value)} onBlur={() => done(true)}
+        onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { e.preventDefault(); done(false); } }} />
+    </div>
+  );
+}
+
+/** The user's note under line 3 (tap to change it), or the field while writing. */
 export function NoteLine({ l }: { l: Listing }) {
-  const { editNote } = useContext(MarksContext);
+  const { editing, editNote } = useContext(MarksContext);
+  if (editing === l.id) return <NoteField l={l} />;
   if (!l.note) return null;
-  return <button type="button" className={styles.note} onClick={() => editNote(l)}>{l.note}</button>;
+  return <button type="button" className={styles.note} onClick={() => editNote(l.id)}>{l.note}</button>;
 }
 
 const LABEL: Record<MarkKind, [off: string, on: string]> = { sallad: ['Sålla', 'Sållad'], sokt: ['Sökt', 'Sökt'] };

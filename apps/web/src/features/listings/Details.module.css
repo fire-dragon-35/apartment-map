@@ -42,6 +42,12 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
+.noteField {
+  grid-area: 5 / 1 / auto / -1;
+  position: relative;
+  z-index: 1;
+  margin-top: var(--space-1);
+}
 .size,
 .price,
 .meta,

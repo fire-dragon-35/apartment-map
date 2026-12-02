@@ -17,7 +17,6 @@ import { useSavedSearch } from '../features/pins/useSavedSearch.ts';
 import { MarksContext } from '../features/listings/marks.tsx';
 import { useMarks } from '../features/listings/useMarks.ts';
 import { useNotes } from '../features/listings/useNotes.ts';
-import { NoteDialog } from '../features/listings/NoteDialog.tsx';
 import { hooks } from './test-hooks.ts';
 
 /** The map page (DESIGN.md §12): state lives here, the features only render and report. */
@@ -35,8 +34,11 @@ export function MapPage() {
   // until the own pin's times are in (or if they fail), the page keeps centrum's
   const { marks, canMark, set } = useMarks();
   const { notes, save: saveNote } = useNotes();
-  const [noteFor, setNoteFor] = useState<Listing | null>(null);
-  const marking = useMemo(() => ({ canMark, set: (id: number, kind: MarkKind) => void set(id, kind), editNote: setNoteFor }), [canMark, set]);
+  const [editing, setEditing] = useState<number | null>(null);
+  const marking = useMemo(() => ({
+    canMark, set: (id: number, kind: MarkKind) => void set(id, kind),
+    editing, editNote: setEditing, saveNote: (id: number, text: string) => void saveNote(id, text),
+  }), [canMark, set, editing, saveNote]);
   const listings = useMemo(() => (ready && !isCentrum(pin) ? base0.map(l => l.toOwnPin(minutes(l.placeId))) : base0)
     .map(l => l.withMine(marks.get(l.id)?.kind ?? null, notes.get(l.id) ?? null)), [base0, pin, ready, minutes, marks, notes]);
   // a saved search fills the filters once, when the page opens without filters of its own
@@ -109,7 +111,6 @@ export function MapPage() {
           <ListView items={visible} today={today} selectedId={selected?.id ?? null} hoveredId={hoveredId} onPick={pick} onHover={setHoveredId} error={error} loaded={loaded} />
         </Panel>
       </Page.Content>
-      <NoteDialog listing={noteFor} onSave={(id, t) => void saveNote(id, t)} onClose={() => setNoteFor(null)} />
     </Page>
     </MarksContext.Provider>
   );
