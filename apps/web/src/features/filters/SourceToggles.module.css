@@ -1,0 +1,49 @@
+/* the Källor pills: the site's colour when on (tinted fill, coloured border and initial), grey when off */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.src {
+  --c: var(--t3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height, 40px);
+  padding: 0 var(--space-3) 0 var(--space-1);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--t3);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.src[data-source='qasa'] { --c: var(--src-qasa); }
+.src[data-source='homeq'] { --c: var(--src-homeq); }
+.src[data-source='bostadsformedlingen'] { --c: var(--src-bostadsformedlingen); }
+.src[data-source='samtrygg'] { --c: var(--src-samtrygg); }
+.src[data-source='facebook'] { --c: var(--src-facebook); }
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tag);
+  color: var(--t3);
+  font-weight: 700;
+}
+.src[aria-pressed='true'] {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, var(--color-background));
+  color: var(--c);
+}
+.src[aria-pressed='true'] .mark {
+  background: var(--c);
+  color: var(--color-background);
+}
+.src:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

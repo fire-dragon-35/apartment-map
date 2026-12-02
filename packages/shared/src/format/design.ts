@@ -13,6 +13,8 @@ export const TOKENS = {
   /** a checked-off listing's dot (Plus): grey fill and edge, so it reads as handled */
   doneFill: '#D1D1D6', doneEdge: '#AEAEB2', appliedFill: '#5AA9FF', appliedEdge: '#0A6FD9', applied: '#0A6FD9',
   viewingFill: '#FF8AC4', viewingEdge: '#D63384', viewing: '#D63384',
+  /** one colour per site, for the Källor toggles (not the sites' own logos or brand colours exactly) */
+  srcQasa: '#E0457B', srcHomeq: '#1F9D6B', srcBostadsformedlingen: '#0B7F8F', srcSamtrygg: '#E07B1F', srcFacebook: '#1C3D8F',
   shadowPop: '0 8px 24px rgb(0 0 0 / 14%)', shadowThumb: '0 0 0 1px rgb(0 0 0 / 8%), 0 1px 4px rgb(0 0 0 / 28%)',
 } as const;
 
@@ -20,7 +22,9 @@ export const TOKENS = {
 export function cssVariables(): Record<string, string> {
   return {
     '--t1': TOKENS.text1, '--t2': TOKENS.text2, '--t3': TOKENS.text3, '--line': TOKENS.line, '--accent': TOKENS.accent,
-    '--new': TOKENS.newBg, '--selected': TOKENS.selected, '--applied': TOKENS.applied, '--viewing': TOKENS.viewing, '--tag': TOKENS.tagBg, '--map-bg': TOKENS.mapBg,
+    '--new': TOKENS.newBg, '--selected': TOKENS.selected, '--applied': TOKENS.applied, '--viewing': TOKENS.viewing,
+    '--src-qasa': TOKENS.srcQasa, '--src-homeq': TOKENS.srcHomeq, '--src-bostadsformedlingen': TOKENS.srcBostadsformedlingen,
+    '--src-samtrygg': TOKENS.srcSamtrygg, '--src-facebook': TOKENS.srcFacebook, '--tag': TOKENS.tagBg, '--map-bg': TOKENS.mapBg,
     '--accent-text': TOKENS.accentText, '--warn-bg': TOKENS.warnBg, '--warn-text': TOKENS.warnText,
     '--shadow-pop': TOKENS.shadowPop, '--shadow-thumb': TOKENS.shadowThumb,
     ...Object.fromEntries(PRICE_BANDS.flatMap((b, i) => [[`--price-${i + 1}`, b.color], [`--price-text-${i + 1}`, b.text]])),
