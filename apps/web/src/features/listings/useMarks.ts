@@ -28,9 +28,13 @@ export function useMarks() {
     const after = before?.kind === kind ? undefined : { kind, at: new Date().toISOString() };
     const put = (m: Mark | undefined) => setMarks(s => { const n = new Map(s); if (m) n.set(id, m); else n.delete(id); return n; });
     put(after);
-    const { error } = after
-      ? await client.from('listing_marks').upsert({ user_id: user.id, listing_id: id, kind, created_at: after.at })
-      : await client.from('listing_marks').delete().eq('user_id', user.id).eq('listing_id', id);
+    // insert, update the kind, or delete: no upsert, which would need the right to update every column
+    const row = client.from('listing_marks');
+    const { error } = !after
+      ? await row.delete().eq('user_id', user.id).eq('listing_id', id)
+      : before
+        ? await row.update({ kind, created_at: after.at }).eq('user_id', user.id).eq('listing_id', id)
+        : await row.insert({ user_id: user.id, listing_id: id, kind, created_at: after.at });
     if (error) put(before);
   }, [client, user, marks]);
 
