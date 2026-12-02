@@ -1,0 +1,22 @@
+/* Konto: the user's marked listings, one tappable row each, separated by lines */
+.row {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  color: inherit;
+  text-decoration: none;
+}
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+a.row:hover {
+  background: var(--tag);
+}
+.row[data-past] {
+  opacity: 0.55;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}

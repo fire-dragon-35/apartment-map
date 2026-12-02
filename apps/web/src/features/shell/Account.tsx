@@ -3,7 +3,7 @@ import { Stack } from '@frame/core';
 import { BillingPortalButton, useAuth, useSubscription } from '@frame/supabase';
 import { ROUTES } from '../../app/useRoute.ts';
 import { MarkStats } from '../listings/MarkStats.tsx';
-import { Viewings } from '../listings/Viewings.tsx';
+import { MyListings } from '../listings/MyListings.tsx';
 import { SignIn } from '../plus/SignIn.tsx';
 import { ContentPage } from './ContentPage.tsx';
 
@@ -16,7 +16,7 @@ export function Account() {
   return (
     <ContentPage title="Konto" lead={`Inloggad som ${user.email}`}>
       <MarkStats />
-      <Viewings />
+      <MyListings />
       <Stack gap={3} align="center">
         {active
           ? <><Text as="p" tone="secondary">Du har Plus.</Text><BillingPortalButton variant="secondary" returnPath="/konto">Hantera abonnemang</BillingPortalButton></>
