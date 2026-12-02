@@ -15,6 +15,7 @@ const POP_WIDTH = 280;
 /**
  * A small box under what was tapped, for writing the note in free text. It sits in the top layer (native popover),
  * so no list or map clips it, and closes on a tap outside or Escape. Closing saves; empty text removes the note.
+ * Opening it moves nothing: no scroll on focus, and 16 px text so iOS does not zoom in.
  */
 function NotePopover({ l, anchor, onClose }: { l: Listing; anchor: HTMLElement; onClose: () => void }) {
   const { saveNote } = useContext(MarksContext);
@@ -27,8 +28,9 @@ function NotePopover({ l, anchor, onClose }: { l: Listing; anchor: HTMLElement; 
   useEffect(() => {
     const el = box.current!;
     const r = anchor.getBoundingClientRect();
-    el.style.top = `${Math.min(r.bottom + 6, innerHeight - 200)}px`;
-    el.style.left = `${Math.max(8, Math.min(r.left, innerWidth - POP_WIDTH - 8))}px`;
+    // in page coordinates (absolute in the top layer), so it stays with the chip if the keyboard scrolls the page
+    el.style.top = `${r.bottom + 6 + scrollY}px`;
+    el.style.left = `${Math.max(8, Math.min(r.left, innerWidth - POP_WIDTH - 8)) + scrollX}px`;
     const closed = (e: Event) => {
       if ((e as ToggleEvent).newState !== 'closed') return;
       const { text: t, l: now, saveNote: save, onClose: close } = latest.current;
@@ -37,7 +39,7 @@ function NotePopover({ l, anchor, onClose }: { l: Listing; anchor: HTMLElement; 
     };
     el.addEventListener('toggle', closed);
     el.showPopover();
-    el.querySelector('textarea')?.focus();
+    el.querySelector('textarea')?.focus({ preventScroll: true });
     return () => el.removeEventListener('toggle', closed);
   }, [anchor]);
 
