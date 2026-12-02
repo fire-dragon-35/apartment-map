@@ -1,33 +1,38 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth, useSubscription, useSupabase } from '@frame/supabase';
+import type { MarkKind } from './Listing.ts';
+
+/** One mark as stored: its kind and when it was set. */
+export interface Mark { kind: MarkKind; at: string }
 
 /**
- * Plus: the listings the user has checked off (seen, not interested, applied), table `listing_marks`. A toggle shows
- * at once and is undone if the database refuses it. Without Plus there are none and nothing can be added.
+ * Plus: the user's marks, table `listing_marks`, one per listing: `sallad` (handled) or `sokt` (applied for). Setting
+ * the kind a listing already has removes the mark; another kind replaces it. A change shows at once and is undone if
+ * the database refuses it. Without Plus there are none and nothing can be set.
  */
 export function useMarks() {
   const client = useSupabase();
   const { user } = useAuth();
   const { active } = useSubscription();
-  const [marked, setMarked] = useState<ReadonlySet<number>>(new Set());
+  const [marks, setMarks] = useState<ReadonlyMap<number, Mark>>(new Map());
 
   useEffect(() => {
-    if (!user || !active) { setMarked(new Set()); return; }
-    void client.from('listing_marks').select('listing_id').eq('user_id', user.id)
-      .then(({ data }) => setMarked(new Set((data ?? []).map(r => r.listing_id))));
+    if (!user || !active) { setMarks(new Map()); return; }
+    void client.from('listing_marks').select('listing_id,kind,created_at').eq('user_id', user.id)
+      .then(({ data }) => setMarks(new Map((data ?? []).map(r => [r.listing_id, { kind: r.kind as MarkKind, at: r.created_at }]))));
   }, [client, user, active]);
 
-  const flip = (s: ReadonlySet<number>, id: number) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; };
-
-  const toggle = useCallback(async (id: number) => {
+  const set = useCallback(async (id: number, kind: MarkKind) => {
     if (!user) return;
-    const done = marked.has(id);
-    setMarked(s => flip(s, id));
-    const { error } = done
-      ? await client.from('listing_marks').delete().eq('user_id', user.id).eq('listing_id', id)
-      : await client.from('listing_marks').insert({ user_id: user.id, listing_id: id });
-    if (error) setMarked(s => flip(s, id));
-  }, [client, user, marked]);
+    const before = marks.get(id);
+    const after = before?.kind === kind ? undefined : { kind, at: new Date().toISOString() };
+    const put = (m: Mark | undefined) => setMarks(s => { const n = new Map(s); if (m) n.set(id, m); else n.delete(id); return n; });
+    put(after);
+    const { error } = after
+      ? await client.from('listing_marks').upsert({ user_id: user.id, listing_id: id, kind, created_at: after.at })
+      : await client.from('listing_marks').delete().eq('user_id', user.id).eq('listing_id', id);
+    if (error) put(before);
+  }, [client, user, marks]);
 
-  return { marked, canMark: !!user && active, toggle };
+  return { marks, canMark: !!user && active, set };
 }

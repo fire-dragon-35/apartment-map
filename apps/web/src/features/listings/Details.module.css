@@ -72,6 +72,9 @@ a.source:hover {
 .mark[aria-pressed='true'] {
   color: var(--selected);
 }
+.mark[data-kind='sokt'][aria-pressed='true'] {
+  color: var(--applied);
+}
 .mark:disabled {
   cursor: default;
   opacity: 0.5;

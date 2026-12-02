@@ -16,6 +16,7 @@ import { usePinTimes } from '../features/pins/usePinTimes.ts';
 import { useSavedSearch } from '../features/pins/useSavedSearch.ts';
 import { MarksContext } from '../features/listings/marks.tsx';
 import { useMarks } from '../features/listings/useMarks.ts';
+import type { MarkKind } from '../features/listings/Listing.ts';
 import { hooks } from './test-hooks.ts';
 
 /** The map page (DESIGN.md §12): state lives here, the features only render and report. */
@@ -31,10 +32,10 @@ export function MapPage() {
   const { minutes, ready, loading: timesLoading, error: timesError } = usePinTimes(isDefault(pins) ? null : pin, placeIds);
   const { saved, save, error: saveError } = useSavedSearch();
   // until the own pin's times are in (or if they fail), the page keeps centrum's
-  const { marked, canMark, toggle } = useMarks();
-  const marks = useMemo(() => ({ canMark, toggle: (id: number) => void toggle(id) }), [canMark, toggle]);
+  const { marks, canMark, set } = useMarks();
+  const marking = useMemo(() => ({ canMark, set: (id: number, kind: MarkKind) => void set(id, kind) }), [canMark, set]);
   const listings = useMemo(() => (ready && !isCentrum(pin) ? base0.map(l => l.toOwnPin(minutes(l.placeId))) : base0)
-    .map(l => l.withDone(marked.has(l.id))), [base0, pin, ready, minutes, marked]);
+    .map(l => l.withMark(marks.get(l.id)?.kind ?? null)), [base0, pin, ready, minutes, marks]);
   // a saved search fills the filters once, when the page opens without filters of its own
   const applied = useRef(false);
   useEffect(() => {
@@ -86,7 +87,7 @@ export function MapPage() {
   if (import.meta.env.MODE === 'test') Object.assign(hooks, { all: listings, visible, selectedId, today });
 
   return (
-    <MarksContext.Provider value={marks}>
+    <MarksContext.Provider value={marking}>
     <Page>
       <Page.Header>
         <Header filters={filters} onFilters={changeFilters}

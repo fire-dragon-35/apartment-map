@@ -1,6 +1,9 @@
 /** One listing as the page needs it: the database row plus the rules of DESIGN.md that depend only on the row. */
 import { contractOk, isBelowMarket, omrade, pinRadius, SOURCE_NAMES, tags, type Database, type Source } from '@lk/shared';
 
+/** Sålla: handled, not of interest (grey). Sökt: applied for (blue). */
+export type MarkKind = 'sallad' | 'sokt';
+
 export type ListingRow = Database['public']['Views']['listings_karlaplan']['Row'];
 
 export class Listing {
@@ -30,8 +33,8 @@ export class Listing {
   readonly radius: number;
   readonly isNew: boolean;
   readonly contractOk: boolean;
-  /** checked off by the user (Plus): grey on the map and in the list */
-  readonly done: boolean = false;
+  /** the user's mark (Plus): `sallad` grey, `sokt` blue, on the map and in the list */
+  readonly mark: MarkKind | null = null;
 
   constructor(row: ListingRow, today: string) {
     this.id = row.id!;
@@ -66,9 +69,9 @@ export class Listing {
     return Object.assign(Object.create(Listing.prototype) as Listing, this, { t: minutes ?? Number.POSITIVE_INFINITY, approx: true });
   }
 
-  /** The same listing, checked off or not (Plus). */
-  withDone(done: boolean): Listing {
-    return done === this.done ? this : Object.assign(Object.create(Listing.prototype) as Listing, this, { done });
+  /** The same listing with the user's mark, or none (Plus). */
+  withMark(mark: MarkKind | null): Listing {
+    return mark === this.mark ? this : Object.assign(Object.create(Listing.prototype) as Listing, this, { mark });
   }
 
 }

@@ -47,7 +47,7 @@ function Welcome({ active, gaveUp }: { active: boolean; gaveUp: boolean }) {
         <Heading level={2}>{active ? 'Välkommen till Plus' : 'Betalningen gick igenom'}</Heading>
         <Text as="p" size="md" tone="secondary">
           {active
-            ? 'Allt är klart. Flytta centrum till din egen plats, slå på mejl om nya träffar och sålla bort det du redan kollat.'
+            ? 'Allt är klart. Flytta centrum till din egen plats, slå på mejl om nya träffar och markera det du sökt eller sållat bort.'
             : gaveUp ? 'Plus tar längre tid än vanligt att aktivera. Ladda om sidan om en minut.' : 'Vi aktiverar Plus, det tar några sekunder…'}
         </Text>
         {active && <ButtonLink href={ROUTES.karta}>Till kartan</ButtonLink>}
