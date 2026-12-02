@@ -249,8 +249,8 @@ The map page of sections 1 to 11 is one page of a small site. Pages are chosen b
   applies it. The email (07:45, edge function `notify-matches`) lists that morning's new matches once a day.
 
 * **Sökt and Sålla (Plus):** two toggle chips after the age on line 3 of every card and popup, styled like the source
-  chip: `Sökt` with a plus icon (applied for; a check and `--applied` blue #0A6FD9 when on) and `Sålla` with a minus
-  icon (handled, not of interest; `Sållad` and a check when on). A listing has at most one: setting the other replaces
+  chip: `Sökt` with a paper plane (applied for; `--applied` blue #0A6FD9 when on) and `Sålla` with a crossed-out eye
+  (handled, not of interest; `Sållad` in `--selected` when on); the icon stays the same on and off. A listing has at most one: setting the other replaces
   it, setting the same removes it. A Sökt listing's dot is blue (`appliedFill` #5AA9FF, edge `appliedEdge` #0A6FD9)
   and its card at full strength; a Sållad listing's dot is grey (`doneFill` #D1D1D6, edge `doneEdge` #AEAEB2) and its
   card at 50 % opacity. Both stay in the list and on the map, filters and sorting unchanged. Stored in `listing_marks`
