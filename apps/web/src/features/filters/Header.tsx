@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Stack } from '@frame/core';
 import { Button, Checkbox, Text, Heading } from '@frame/ui';
-import { DEFAULT_FILTERS, fmt, SEP, SLIDERS, type PageFilters } from '@lk/shared';
+import { DEFAULT_FILTERS, fmt, SEP, SLIDERS, SOURCE_NAMES, SOURCES, type PageFilters } from '@lk/shared';
 import { RangeSlider } from './RangeSlider.tsx';
 import { ToolMenu } from './ToolMenu.tsx';
 import styles from './Header.module.css';
@@ -19,7 +19,7 @@ interface Props {
   children: ReactNode;
 }
 
-const isDefault = (f: PageFilters) => (Object.keys(DEFAULT_FILTERS) as (keyof PageFilters)[]).every(k => f[k] === DEFAULT_FILTERS[k]);
+const isDefault = (f: PageFilters) => (Object.keys(DEFAULT_FILTERS) as (keyof PageFilters)[]).every(k => k === 'off' ? !f.off.length : f[k] === DEFAULT_FILTERS[k]);
 
 /** DESIGN.md §4.1: title, meta line and the toolbar: Filter, then Centrum and Bevaka (the pin bar). */
 export function Header({ filters, onFilters, shown, newCount, loaded, error, canHide, children }: Props) {
@@ -42,6 +42,15 @@ export function Header({ filters, onFilters, shown, newCount, loaded, error, can
               format={(lo, hi) => fmt.range(lo, hi, SLIDERS.m2.max, 'm²')} onChange={(m2, m2Max) => onFilters({ m2, m2Max })} />
             <RangeSlider idLow="f-rooms" idHigh="f-roomsmax" label="Antal rum" {...SLIDERS.rooms} low={filters.rooms} high={filters.roomsMax}
               format={(lo, hi) => fmt.range(lo, hi, SLIDERS.rooms.max, 'rum', fmt.rooms)} onChange={(rooms, roomsMax) => onFilters({ rooms, roomsMax })} />
+            <Stack gap={2}>
+              <Text size="sm" tone="secondary">Källor</Text>
+              <Stack direction="row" gap={3} wrap>
+                {SOURCES.map(s => (
+                  <Checkbox key={s} id={`f-src-${s}`} label={SOURCE_NAMES[s]} checked={!filters.off.includes(s)}
+                    onChange={e => onFilters({ off: e.target.checked ? filters.off.filter(x => x !== s) : [...filters.off, s] })} />
+                ))}
+              </Stack>
+            </Stack>
             <div className={styles.footer}>
               <div className={styles.checks}>
                 <Checkbox id="f-new" label="Bara nya" checked={filters.onlyNew} onChange={e => onFilters({ onlyNew: e.target.checked })} />

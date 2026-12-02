@@ -34,17 +34,20 @@ export const SOURCE_OTHER = TOKENS.text2;
 
 export interface PageFilters { min: number; rent: number; kpm: number; m2: number; m2Max: number; rooms: number; roomsMax: number; onlyNew: boolean;
   /** Plus: leave out what the user has sållat */
-  hideSorted: boolean }
+  hideSorted: boolean;
+  /** the sites turned off; a listing shows if any site it is on is still on */
+  off: string[] }
 export const DEFAULT_FILTERS: PageFilters = {
   min: 30, rent: SLIDERS.rent.max, kpm: SLIDERS.kpm.max, m2: SLIDERS.m2.min, m2Max: SLIDERS.m2.max,
-  rooms: SLIDERS.rooms.min, roomsMax: SLIDERS.rooms.max, onlyNew: false, hideSorted: false,
+  rooms: SLIDERS.rooms.min, roomsMax: SLIDERS.rooms.max, onlyNew: false, hideSorted: false, off: [],
 };
 
 /** DESIGN.md §10 page filters, without "Bara nya" (R8 counts the new ones within these): restid, hyra, kr/m², storlek, rum, contract. An end of a slider is no limit. */
 export const passesFilters = (
-  l: { t: number; rent: number | null; kpm: number | null; m2: number | null; rooms: number | null; contractOk: boolean },
-  f: Pick<PageFilters, 'min' | 'rent' | 'kpm' | 'm2' | 'm2Max' | 'rooms' | 'roomsMax'>,
+  l: { t: number; rent: number | null; kpm: number | null; m2: number | null; rooms: number | null; contractOk: boolean; sources: readonly string[] },
+  f: Pick<PageFilters, 'min' | 'rent' | 'kpm' | 'm2' | 'm2Max' | 'rooms' | 'roomsMax'> & { off?: readonly string[] },
 ) =>
+  (!f.off?.length || l.sources.some(s => !f.off!.includes(s))) &&
   (f.min >= SLIDERS.min.max || l.t <= f.min)
   && (f.rent >= SLIDERS.rent.max || !l.rent || l.rent <= f.rent)
   && (f.kpm >= SLIDERS.kpm.max || l.kpm === null || l.kpm <= f.kpm)

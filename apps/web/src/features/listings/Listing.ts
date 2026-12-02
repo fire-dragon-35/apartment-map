@@ -11,6 +11,8 @@ export class Listing {
   readonly placeId: number;
   readonly url: string | null;
   readonly sourceName: string;
+  /** the site it came from and the other sites it is also on, for the Källor filter */
+  readonly sources: readonly string[];
   /** adress: the street, else the area, else ? */
   readonly street: string;
   readonly area: string;
@@ -45,6 +47,7 @@ export class Listing {
     this.placeId = row.place_id;
     this.url = row.url;
     this.sourceName = SOURCE_NAMES[row.source as Source] ?? row.source ?? '?';
+    this.sources = [row.source, ...(row.also_on ?? [])];
     this.street = row.street ?? row.area ?? '?';
     this.area = omrade(row.area, this.street);
     this.rent = row.rent;

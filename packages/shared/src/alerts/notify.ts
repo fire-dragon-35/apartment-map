@@ -55,7 +55,7 @@ export async function notifyMatches({ db, send, today, siteUrl }: NotifyDeps): P
     const hits = rows.filter(r => {
       const times = perPin.map(m => m.get(r.place_id) ?? null);
       if (times.some(t => t === null)) return false;
-      const l = { t: Math.max(...(times as number[])), rent: r.rent, kpm: r.kpm, m2: r.m2 === null ? null : Number(r.m2), rooms: r.rooms === null ? null : Number(r.rooms), contractOk: contractOk(r.start_date, r.end_date, today) };
+      const l = { t: Math.max(...(times as number[])), rent: r.rent, kpm: r.kpm, m2: r.m2 === null ? null : Number(r.m2), rooms: r.rooms === null ? null : Number(r.rooms), contractOk: contractOk(r.start_date, r.end_date, today), sources: [r.source, ...(r.also_on ?? [])] };
       return passesFilters(l, f);
     });
     if (!hits.length) continue;
