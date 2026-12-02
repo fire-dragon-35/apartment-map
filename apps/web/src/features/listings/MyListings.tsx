@@ -35,8 +35,9 @@ export function MyListings() {
   const [rows, setRows] = useState<Map<number, Row>>(new Map());
   const all = [...marks];
   const viewings = all.filter(([, m]) => m.kind === 'visning').sort((a, b) => (a[1].viewingAt ?? '').localeCompare(b[1].viewingAt ?? ''));
-  const applied = all.filter(([, m]) => m.kind === 'sokt').sort((a, b) => b[1].at.localeCompare(a[1].at));
-  const ids = [...viewings, ...applied].map(([id]) => id).join(',');
+  // a booked viewing was applied for first: Sökta holds them too, Visningar is the part with a time
+  const applied = all.filter(([, m]) => m.kind === 'sokt' || m.kind === 'visning').sort((a, b) => b[1].at.localeCompare(a[1].at));
+  const ids = applied.map(([id]) => id).join(',');
 
   useEffect(() => {
     if (!ids) return;

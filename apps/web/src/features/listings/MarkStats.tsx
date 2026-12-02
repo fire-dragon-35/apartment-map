@@ -5,9 +5,10 @@ import { useMarks, type Mark } from './useMarks.ts';
 
 const WEEK = 7 * 864e5;
 
-/** What the user's marks add up to: applied for (and in the last 7 days), viewings booked, and handled. */
+/** What the user's marks add up to: applied for (a booked viewing counts: it was applied for first), in the last 7
+ *  days, viewings booked (of those applied for), and handled. */
 function count(marks: Iterable<Mark>, now: number) {
-  const all = [...marks], sokt = all.filter(m => m.kind === 'sokt');
+  const all = [...marks], sokt = all.filter(m => m.kind === 'sokt' || m.kind === 'visning');
   const first = Math.min(...sokt.map(m => Date.parse(m.at)));
   return {
     sokt: sokt.length,
@@ -28,7 +29,7 @@ export function MarkStats() {
     <Stats label="Din sökning" items={[
       { value: String(c.sokt), label: c.since ? `sökta sedan ${fmt.datum(c.since)}` : 'sökta' },
       { value: String(c.week), label: 'sökta senaste 7 dagarna' },
-      { value: String(c.visning), label: 'visningar bokade' },
+      { value: String(c.visning), label: 'av dem med visning' },
       { value: String(c.sallad), label: 'sållade' },
     ]} />
   );

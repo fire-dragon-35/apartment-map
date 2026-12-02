@@ -261,8 +261,8 @@ The map page of sections 1 to 11 is one page of a small site. Pages are chosen b
   time field, `Lägg i kalendern` (a 30-minute calendar event with the listing's link), `Ta bort` and `Spara`; once set
   the chip reads `Visning sön 6 dec. 14:00`. The legend lists `Sökt`, `Visning bokad` and `Sållad` after the price
   colours. Stored in `listing_marks` (one row per user and listing: `kind`, when it was set, `viewing_at`; only a
-  paying user sets one). Konto shows the user's numbers in a `Stats` band (sökta, sökta the last 7 days, visningar
-  bokade, sållade), then `Visningar (N)` (soonest first, past ones at 55 % opacity) and `Sökta (N)` (newest first): one row per listing in a flush `Panel`, the address and rent, then the viewing time or the day it was marked, rooms, m² and the site, linking to the listing at its source; a listing gone from the sites reads `annonsen är borttagen`. Without Plus the chips are shown but disabled (title
+  paying user sets one). Konto shows the user's numbers in a `Stats` band (sökta, a booked viewing counting as
+  sökt; sökta the last 7 days; of them with a viewing; sållade), then `Visningar (N)` (soonest first, past ones at 55 % opacity) and `Sökta (N)` (newest first, the listings with a viewing included): one row per listing in a flush `Panel`, the address and rent, then the viewing time or the day it was marked, rooms, m² and the site, linking to the listing at its source; a listing gone from the sites reads `annonsen är borttagen`. Without Plus the chips are shown but disabled (title
   `Ingår i Plus`).
 * **Anteckning (Plus):** a chip, `Anteckning` with a pencil, opens a notepad: a small glass box (280 px, native
   popover in the top layer, placed under the chip, nothing scrolls or zooms when it opens) holding one four-line text
