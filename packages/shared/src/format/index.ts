@@ -61,8 +61,8 @@ export const fmt = {
     hi >= top ? `${num(top)}+${NB}${unit}` : `≤${NB}${num(hi)}${NB}${unit}`,
   kilo: k,
   rooms: (n: number) => String(n).replace('.', ','),
-  /** The age slider's value: `idag`, `≤ 3 dagar`, `alla` at the top. */
-  age: (d: number) => (d >= SLIDERS.age.max ? 'alla' : d === 0 ? 'idag' : `≤${NB}${d}${NB}${d === 1 ? 'dag' : 'dagar'}`),
+  /** The Publicerad slider's value: `idag`, `senaste 3 dagarna`, `när som helst` at the top. */
+  age: (d: number) => (d >= SLIDERS.age.max ? 'när som helst' : d === 0 ? 'idag' : d === 1 ? 'idag eller igår' : `senaste${NB}${d}${NB}dagarna`),
   /** The header summary: only the limits that are set. */
   filterSummary: (f: { min: number; rent: number; kpm: number; m2: number; m2Max: number; rooms: number; roomsMax: number; age?: number }) => [
     ...(f.rent < SLIDERS.rent.max ? [`≤${NB}${k(f.rent)}${NB}kr`] : []),
@@ -70,7 +70,7 @@ export const fmt = {
     ...(f.m2 > SLIDERS.m2.min || f.m2Max < SLIDERS.m2.max ? [fmt.range(f.m2, f.m2Max, SLIDERS.m2.max, 'm²')] : []),
     ...(f.rooms > SLIDERS.rooms.min || f.roomsMax < SLIDERS.rooms.max ? [fmt.range(f.rooms, f.roomsMax, SLIDERS.rooms.max, 'rum', fmt.rooms)] : []),
     ...(f.min < SLIDERS.min.max ? [`≤${NB}${f.min}${NB}min`] : []),
-    ...(f.age !== undefined && f.age < SLIDERS.age.max ? [f.age === 0 ? 'idag' : `≤${NB}${f.age}${NB}d`] : []),
+    ...(f.age !== undefined && f.age < SLIDERS.age.max ? [f.age === 0 ? 'publicerade idag' : `senaste${NB}${f.age}${NB}d`] : []),
   ].join(SEP),
   traffar: (n: number) => `${n}${NB}träffar`,
   nya: (n: number) => `${n}${NB}nya`,
