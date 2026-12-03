@@ -13,8 +13,8 @@ export interface Page { path: string; title: string; description: string; index:
 export const PAGES = {
   hem: {
     path: '/',
-    title: 'EnkelLGH · Alla hyresannonser i Stockholm på en karta',
-    description: 'Hitta hem i Stockholm utan nio år i kö: annonser från Bostadsförmedlingen, HomeQ, Qasa och fler på en karta, med restid och pris per kvadratmeter. Gratis.',
+    title: 'EnkelLGH · Hyresannonser i Stockholm på en karta',
+    description: 'Hyresannonser från flera sajter samlade på en karta över Stockholm, med restid och pris per kvadratmeter. Kartan är gratis och kräver inget konto.',
     index: true,
   },
   karta: {
@@ -25,8 +25,8 @@ export const PAGES = {
   },
   plus: {
     path: '/plus',
-    title: 'EnkelLGH Plus · Var först på nya hyresannonser i Stockholm',
-    description: 'Restid till ditt jobb, mejl om nya annonser varje morgon och koll på dina ansökningar och visningar. 99 kr i månaden, avsluta när du vill.',
+    title: 'EnkelLGH Plus · Egen plats, sparad sökning och mejl om nya annonser',
+    description: 'Med Plus räknas restiden från din egen plats, din sökning sparas och du får mejl om nya annonser som passar. Avsluta när du vill.',
     index: true,
   },
   'hyresratt-stockholm': {
