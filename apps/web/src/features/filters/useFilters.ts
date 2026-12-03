@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { DEFAULT_FILTERS, SLIDERS, SOURCES, type PageFilters } from '@lk/shared';
 
 const KEY = 'lgh-filters';
-const NUM = ['min', 'rent', 'kpm', 'm2', 'm2Max', 'rooms', 'roomsMax'] as const;
+const NUM = ['min', 'rent', 'kpm', 'm2', 'm2Max', 'rooms', 'roomsMax', 'age'] as const;
 const RANGE: Record<(typeof NUM)[number], { min: number; max: number }> = {
-  min: SLIDERS.min, rent: SLIDERS.rent, kpm: SLIDERS.kpm, m2: SLIDERS.m2, m2Max: SLIDERS.m2, rooms: SLIDERS.rooms, roomsMax: SLIDERS.rooms,
+  min: SLIDERS.min, rent: SLIDERS.rent, kpm: SLIDERS.kpm, m2: SLIDERS.m2, m2Max: SLIDERS.m2, rooms: SLIDERS.rooms, roomsMax: SLIDERS.rooms, age: SLIDERS.age,
 };
 type NumKey = (typeof NUM)[number];
 const clamp = (v: number, { min, max }: { min: number; max: number }) => Math.min(max, Math.max(min, v));
@@ -17,7 +17,7 @@ function read(): PageFilters {
     const v = Number(q.get(name) ?? remembered[name]);
     return Number.isFinite(v) && (q.has(name) || remembered[name] !== undefined) ? clamp(v, RANGE[name]) : DEFAULT_FILTERS[name];
   };
-  return { min: pick('min'), rent: pick('rent'), kpm: pick('kpm'), m2: pick('m2'), m2Max: pick('m2Max'), rooms: pick('rooms'), roomsMax: pick('roomsMax'), onlyNew: q.get('new') === '1',
+  return { min: pick('min'), rent: pick('rent'), kpm: pick('kpm'), m2: pick('m2'), m2Max: pick('m2Max'), rooms: pick('rooms'), roomsMax: pick('roomsMax'), age: pick('age'), onlyNew: q.get('new') === '1',
     hideSorted: q.has('dolj') ? q.get('dolj') === '1' : remembered.hideSorted === true,
     off: (q.has('bort') ? q.get('bort')!.split(',') : Array.isArray(remembered.off) ? remembered.off : []).filter(s => (SOURCES as readonly string[]).includes(s)) };
 }

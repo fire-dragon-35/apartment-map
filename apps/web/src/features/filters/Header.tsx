@@ -43,6 +43,8 @@ export function Header({ filters, onFilters, shown, newCount, loaded, error, can
               format={(lo, hi) => fmt.range(lo, hi, SLIDERS.m2.max, 'm²')} onChange={(m2, m2Max) => onFilters({ m2, m2Max })} />
             <RangeSlider idLow="f-rooms" idHigh="f-roomsmax" label="Antal rum" {...SLIDERS.rooms} low={filters.rooms} high={filters.roomsMax}
               format={(lo, hi) => fmt.range(lo, hi, SLIDERS.rooms.max, 'rum', fmt.rooms)} onChange={(rooms, roomsMax) => onFilters({ rooms, roomsMax })} />
+            <RangeSlider single idLow="f-age-lo" idHigh="f-age" label="Max ålder" {...SLIDERS.age} low={SLIDERS.age.min} high={filters.age}
+              format={(_, hi) => fmt.age(hi)} onChange={(_, age) => onFilters({ age })} />
             <Stack gap={2}>
               <Text size="sm" tone="secondary">Källor</Text>
               <SourceToggles off={filters.off} onChange={off => onFilters({ off })} />

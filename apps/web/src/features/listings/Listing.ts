@@ -34,6 +34,8 @@ export class Listing {
   readonly approx: boolean;
   readonly radius: number;
   readonly isNew: boolean;
+  /** whole days since first seen (0 = today), for the Ålder filter */
+  readonly ageDays: number | null;
   readonly contractOk: boolean;
   /** the user's mark (Plus): `sallad` grey, `sokt` blue, on the map and in the list */
   readonly mark: MarkKind | null = null;
@@ -68,6 +70,7 @@ export class Listing {
 
     this.radius = pinRadius(this.m2);
     this.isNew = row.first_seen === today;
+    this.ageDays = row.first_seen ? Math.round((Date.parse(today) - Date.parse(row.first_seen)) / 864e5) : null;
     this.contractOk = contractOk(this.start, this.end, today);
   }
 
